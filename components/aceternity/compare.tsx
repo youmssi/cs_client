@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface CompareProps {
@@ -12,6 +12,8 @@ interface CompareProps {
   secondLabel?: string;
   className?: string;
   initialPosition?: number;
+  /** Aspect ratio of the frame as a CSS aspect-ratio string. Defaults to 16/10. */
+  aspectRatio?: string;
 }
 
 export function Compare({
@@ -23,13 +25,13 @@ export function Compare({
   secondLabel = "After",
   className,
   initialPosition = 50,
+  aspectRatio = "16 / 10",
 }: Readonly<CompareProps>) {
   const [position, setPosition] = useState(initialPosition);
   const [dragging, setDragging] = useState(false);
   const [containerWidth, setContainerWidth] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Measure on mount + observe resize so the overlay <img> stays synced
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -114,49 +116,79 @@ export function Compare({
       )}
       style={
         {
+          aspectRatio,
           borderColor: "var(--product-accent, var(--brand-border))",
           "--tw-ring-color": "var(--product-accent, #50B8D9)",
         } as React.CSSProperties
       }
     >
+      {/* Before image — fills the fixed-aspect frame with object-cover so it
+          never determines the container's height */}
       {firstImage && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={firstImage}
           alt={firstImageAlt}
           draggable={false}
-          className="block w-full h-auto pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
       )}
       <span className="absolute top-3 left-3 z-30 rounded-full bg-brand-ink/80 backdrop-blur px-3 py-1 text-xs font-medium text-white">
         {firstLabel}
       </span>
 
+      {/* After image — clipped horizontally by the overlay. Same aspect-ratio
+          frame as the before image, so both share the exact same rectangle
+          and the divider stays vertical. The inner image is sized to the
+          full container width so it doesn't squish as the overlay shrinks */}
       <div
         className="absolute inset-y-0 left-0 overflow-hidden"
         style={{ width: `${position}%` }}
       >
-        {secondImage && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={secondImage}
-            alt={secondImageAlt}
-            draggable={false}
-            className="block w-full h-auto pointer-events-none"
-            style={{ width: containerWidth ?? "auto" }}
-          />
-        )}
-        <span className="absolute top-3 left-3 z-30 rounded-full px-3 py-1 text-xs font-medium text-white" style={{ backgroundColor: "var(--product-accent, #50B8D9)" }}>
+        <div
+          className="absolute inset-y-0 left-0 overflow-hidden"
+          style={{ width: containerWidth ?? "100%" }}
+        >
+          {secondImage && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={secondImage}
+              alt={secondImageAlt}
+              draggable={false}
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            />
+          )}
+        </div>
+        <span
+          className="absolute top-3 left-3 z-30 rounded-full px-3 py-1 text-xs font-medium text-white"
+          style={{ backgroundColor: "var(--product-accent, #50B8D9)" }}
+        >
           {secondLabel}
         </span>
       </div>
 
+      {/* Vertical divider — pure inset-y-0, no transforms that could rotate it */}
       <div
         className="absolute inset-y-0 z-20 w-0.5 pointer-events-none"
-        style={{ left: `${position}%`, transform: "translateX(-50%)", backgroundColor: "var(--product-accent, #50B8D9)" }}
+        style={{
+          left: `calc(${position}% - 1px)`,
+          backgroundColor: "var(--product-accent, #50B8D9)",
+        }}
       >
-        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 h-9 w-9 rounded-full flex items-center justify-center shadow-lg" style={{ backgroundColor: "var(--product-accent, #50B8D9)" }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <div
+          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 h-9 w-9 rounded-full flex items-center justify-center shadow-lg"
+          style={{ backgroundColor: "var(--product-accent, #50B8D9)" }}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <polyline points="15 18 9 12 15 6" />
             <polyline points="9 18 15 12 9 6" />
           </svg>

@@ -1,4 +1,4 @@
-import type { SEO, Media, Button, Logo, HeaderSection } from './components';
+import type { SEO, Media, Button, HeaderSection } from './components';
 import type { DynamicBlock } from './blocks';
 
 export type ProductStatus = 'alpha' | 'beta' | 'ga' | 'coming-soon';
@@ -79,7 +79,8 @@ export interface FeatureDeepDiveItem {
 export interface TechStackGroup {
   id: number;
   label: string;
-  logos: Logo[];
+  /** Newline-separated list of stack item names (e.g. "Next.js\nReact 19\nTypeScript"). */
+  items: string | null;
 }
 
 export interface StatItem {
