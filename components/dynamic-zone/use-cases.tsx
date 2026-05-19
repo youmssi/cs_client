@@ -79,11 +79,11 @@ export function UseCases({ header_section, cases, accentColor }: Readonly<UseCas
                         <Icon className="h-5 w-5" />
                       </CardItem>
                     )}
-                    <CardItem translateZ={50} as="h3" className="text-lg md:text-xl font-semibold text-brand-ink leading-tight">
+                    <CardItem translateZ={50} as="h3" className="text-lg md:text-xl font-semibold text-brand-ink leading-tight line-clamp-2">
                       {useCase.persona_label}
                     </CardItem>
                     {useCase.description && (
-                      <CardItem translateZ={30} as="p" className="text-sm md:text-base text-brand-text leading-relaxed">
+                      <CardItem translateZ={30} as="p" className="text-sm md:text-base text-brand-text leading-relaxed line-clamp-3">
                         {useCase.description}
                       </CardItem>
                     )}
