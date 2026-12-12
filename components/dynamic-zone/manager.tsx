@@ -2,6 +2,7 @@ import type { DynamicBlock } from "@/types";
 
 import { Hero } from "./hero";
 import { SocialProof } from "./social-proof";
+import { getUiMessages } from "@/lib/messages";
 import { BentoGrid } from "./bento-grid";
 import { PlatformFeatures } from "./platform-features";
 import { Testimonials } from "./testimonials";
@@ -70,7 +71,7 @@ export function DynamicZoneManager({
           }
           case "dynamic-zone.bento-grid": {
             const props = block;
-            return <BentoGrid key={`bento-grid-${block.id}-${index}`} {...props} />;
+            return <BentoGrid key={`bento-grid-${block.id}-${index}`} {...props} locale={locale} />;
           }
           case "dynamic-zone.documentation": {
             const props = block;
@@ -146,7 +147,7 @@ export function DynamicZoneManager({
             return <TechStack key={`tech-stack-${block.id}-${index}`} {...block} accentColor={accentColor} />;
           }
           case "dynamic-zone.compare-slider": {
-            return <CompareSlider key={`compare-slider-${block.id}-${index}`} {...block} accentColor={accentColor} />;
+            return <CompareSlider key={`compare-slider-${block.id}-${index}`} {...block} accentColor={accentColor} labels={getUiMessages(locale).compare} />;
           }
           case "dynamic-zone.use-cases": {
             return <UseCases key={`use-cases-${block.id}-${index}`} {...block} accentColor={accentColor} />;

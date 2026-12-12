@@ -73,6 +73,7 @@ export const ProductPages: CollectionConfig = {
               name: 'compliance_tags',
               type: 'text',
               hasMany: true,
+              localized: true,
             },
           ],
         },

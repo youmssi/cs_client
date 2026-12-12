@@ -5,6 +5,26 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/constants';
  * Content (headings, plans, product copy) lives in Payload, per locale.
  */
 export interface UiMessages {
+  pageError: string;
+  compare: { before: string; after: string };
+  illustrations: {
+    brief: {
+      ariaLabel: string; title: string; projectType: string; projectTypeValue: string;
+      stack: string; timeline: string; timelineOptions: [string, string, string]; submit: string; response: string;
+    };
+    match: {
+      ariaLabel: string; title: string; count: string; available: string; onProject: string;
+      match: string; replacement: string; roles: [string, string, string];
+    };
+    sprint: {
+      ariaLabel: string; sprint: string; onTrack: string; columns: [string, string, string];
+      tasks: [[string, string], [string, string], [string, string]]; standup: string; standupNote: string;
+    };
+    delivery: {
+      ariaLabel: string; onTime: string; replacement: string; guaranteed: string; weekly: string;
+      improving: string; weekPrefix: string; reportSent: string; everyMonday: string;
+    };
+  };
   pricing: {
     primaryCta: string;
     secondaryCta: string;
@@ -48,6 +68,51 @@ export interface UiMessages {
 
 export const UI_MESSAGES: Record<Locale, UiMessages> = {
   fr: {
+    illustrations: {
+      brief: {
+        ariaLabel: 'Formulaire de description de projet',
+        title: 'Nouveau projet',
+        projectType: 'Type de projet',
+        projectTypeValue: 'Application web',
+        stack: 'Technologies',
+        timeline: 'Calendrier',
+        timelineOptions: ['1 mois', '3 mois', '6 mois et +'],
+        submit: 'Envoyer le besoin',
+        response: 'Réponse sous 72 h',
+      },
+      match: {
+        ariaLabel: 'Profils de développeurs proposés',
+        title: 'Profils proposés',
+        count: '3 sur 12 vérifiés',
+        available: 'Disponible',
+        onProject: 'En mission',
+        match: 'adéquation',
+        replacement: 'Remplacement garanti sous 72 h',
+        roles: ['Dév. full-stack', 'Ingénieur back-end', 'Ingénieur DevOps'],
+      },
+      sprint: {
+        ariaLabel: 'Tableau de sprint suivi par le SDM',
+        sprint: 'Sprint 3 — semaine 2',
+        onTrack: 'Dans les temps',
+        columns: ['À faire', 'En cours', 'Terminé'],
+        tasks: [['Module d’authentification', 'Schéma de base v2'], ['Interface du tableau de bord', 'Pipeline CI/CD'], ['Mise en place du projet', 'Design system']],
+        standup: 'Point quotidien — 9 h 00',
+        standupNote: 'Rapport envoyé au client. 2 blocages levés.',
+      },
+      delivery: {
+        ariaLabel: 'Indicateurs de livraison',
+        onTime: 'Livraison à temps',
+        replacement: 'Remplacement',
+        guaranteed: 'garanti',
+        weekly: 'Taux de livraison hebdomadaire',
+        improving: '↑ En progression',
+        weekPrefix: 'S',
+        reportSent: 'Rapport hebdomadaire envoyé',
+        everyMonday: 'Chaque lundi',
+      },
+    },
+    pageError: "Cette page est momentanément indisponible. Merci de réessayer dans un instant.",
+    compare: { before: "Avant", after: "Après" },
     pricing: {
       primaryCta: 'Réserver un appel',
       secondaryCta: 'Commencer',
@@ -107,6 +172,51 @@ export const UI_MESSAGES: Record<Locale, UiMessages> = {
     },
   },
   en: {
+    illustrations: {
+      brief: {
+        ariaLabel: 'Project brief form',
+        title: 'New project brief',
+        projectType: 'Project type',
+        projectTypeValue: 'Web application',
+        stack: 'Tech stack',
+        timeline: 'Timeline',
+        timelineOptions: ['1 month', '3 months', '6 months+'],
+        submit: 'Submit brief',
+        response: 'Response within 72 hours',
+      },
+      match: {
+        ariaLabel: 'Matched developer profiles',
+        title: 'Matched profiles',
+        count: '3 of 12 vetted',
+        available: 'Available',
+        onProject: 'On project',
+        match: 'match',
+        replacement: 'Replacement guaranteed within 72 hours',
+        roles: ['Full-stack dev', 'Back-end engineer', 'DevOps engineer'],
+      },
+      sprint: {
+        ariaLabel: 'Sprint board followed by the SDM',
+        sprint: 'Sprint 3 — week 2',
+        onTrack: 'On track',
+        columns: ['To do', 'In progress', 'Done'],
+        tasks: [['API auth module', 'DB schema v2'], ['Dashboard UI', 'CI/CD pipeline'], ['Project setup', 'Design system']],
+        standup: 'Daily stand-up — 9:00 AM',
+        standupNote: 'Progress report sent to the client. 2 blockers resolved.',
+      },
+      delivery: {
+        ariaLabel: 'Delivery metrics',
+        onTime: 'On-time delivery',
+        replacement: 'Replacement',
+        guaranteed: 'guaranteed',
+        weekly: 'Weekly delivery rate',
+        improving: '↑ Improving',
+        weekPrefix: 'W',
+        reportSent: 'Weekly report sent',
+        everyMonday: 'Every Monday',
+      },
+    },
+    pageError: "This page is temporarily unavailable. Please try again in a moment.",
+    compare: { before: "Before", after: "After" },
     pricing: {
       primaryCta: 'Book a call',
       secondaryCta: 'Get started',

@@ -76,6 +76,8 @@ more than once. Run it after the deployment that ships its migrations:
 DATABASE_URL=… PAYLOAD_SECRET=… pnpm payload run scripts/content/cs-9.ts
 ```
 
+Scripts run in story order (`cs-9.ts`, then `cs-10.ts`).
+
 A script writes outside the running site, so pages keep their cached content
 for up to an hour. To show the change at once, save any document in the admin
 (its hook refreshes the cache tag `cms`), or invalidate the tag `cms` in the

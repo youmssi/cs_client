@@ -8,11 +8,9 @@ import Image from "next/image";
 export function SocialProof({ header_section, logos }: Readonly<SocialProofBlock>) {
   
   const badgeVariant = header_section?.badge?.variant ?? "bar";
-  const badgeText = header_section?.badge?.text ?? "Social Proof";
-  const title = header_section?.heading ?? "Confidence backed by results";
-  const subtitle =
-    header_section?.sub_heading ??
-    "Our customers achieve more each day\nbecause their tools are simple, powerful, and clear.";
+  const badgeText = header_section?.badge?.text;
+  const title = header_section?.heading;
+  const subtitle = header_section?.sub_heading ?? "";
   return (
     <div className="w-full border-b border-brand-ink/12 flex flex-col justify-center items-center">
       {/* Social Proof Section */}
@@ -20,9 +18,11 @@ export function SocialProof({ header_section, logos }: Readonly<SocialProofBlock
         <div className="w-full max-w-[586px] px-4 sm:px-6 py-4 sm:py-5 shadow-[0px_2px_4px_rgba(50,45,43,0.06)] overflow-hidden rounded-lg flex flex-col justify-start items-center gap-3 sm:gap-4 shadow-none">
           {badgeText ? <BrillanceBadge iconVariant={badgeVariant} text={badgeText} /> : null}
 
-          <div className="w-full max-w-[472.55px] text-center flex justify-center flex-col text-brand-dark text-xl sm:text-2xl md:text-3xl lg:text-5xl font-semibold leading-tight md:leading-[60px] font-sans tracking-tight">
-            {title}
-          </div>
+          {title ? (
+            <h2 className="w-full max-w-[472.55px] text-center flex justify-center flex-col text-brand-dark text-xl sm:text-2xl md:text-3xl lg:text-5xl font-semibold leading-tight md:leading-[60px] font-sans tracking-tight">
+              {title}
+            </h2>
+          ) : null}
 
           <div className="self-stretch text-center text-brand-text text-sm sm:text-base font-normal leading-6 sm:leading-7 font-sans">
             {subtitle.split('\n').map((line, idx) => (
@@ -78,7 +78,7 @@ export function SocialProof({ header_section, logos }: Readonly<SocialProofBlock
                     src={getMediaUrl(logo.image?.url ?? undefined)}
                     width={logo.image?.width ?? 100}
                     height={logo.image?.height ?? 100}
-                    alt={logo.company || "Logo"}
+                    alt={logo.company ?? ""}
                     className="w-full h-full object-contain"
                   />
                 </div>

@@ -28,17 +28,16 @@ export function PlatformFeatures({ header_section, cards }: Readonly<PlatformFea
     <div className="w-full border-b border-brand-ink/12 flex flex-col justify-center items-center">
       <div className="self-stretch px-6 md:px-24 py-12 md:py-16 border-b border-brand-ink/12 flex justify-center items-center gap-6">
         <div className="w-full max-w-[586px] px-6 py-5 shadow-[0px_2px_4px_rgba(50,45,43,0.06)] overflow-hidden rounded-lg flex flex-col justify-start items-center gap-4 shadow-none">
-          {(header_section?.badge?.text ?? "Platform Features") ? (
-            <BrillanceBadge
-              iconVariant={header_section?.badge?.variant ?? "bar"}
-              text={header_section?.badge?.text ?? "Platform Features"}
-            />
+          {header_section?.badge?.text ? (
+            <BrillanceBadge iconVariant={header_section.badge.variant ?? "bar"} text={header_section.badge.text} />
           ) : null}
-          <div className="self-stretch text-center flex justify-center flex-col text-brand-dark text-3xl md:text-5xl font-semibold leading-tight md:leading-[60px] font-sans tracking-tight">
-            {header_section?.heading ?? "Streamline your business operations"}
-          </div>
+          {header_section?.heading ? (
+            <h2 className="self-stretch text-center flex justify-center flex-col text-brand-dark text-3xl md:text-5xl font-semibold leading-tight md:leading-[60px] font-sans tracking-tight">
+              {header_section.heading}
+            </h2>
+          ) : null}
           <div className="self-stretch text-center text-brand-text text-base font-normal leading-7 font-sans">
-            {(header_section?.sub_heading ?? "Manage schedules, analyze data, and collaborate with your team\nall in one powerful platform.")
+            {(header_section?.sub_heading ?? "")
               .split("\n")
               .map((line, i) => (
                 <span key={i}>

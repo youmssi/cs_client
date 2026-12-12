@@ -7,6 +7,7 @@ import { getMediaUrl } from '@/lib/media';
 import { JsonLd } from '@/components/seo/json-ld';
 import { LocaleLink } from '@/components/locale-link';
 import { getUiMessages, type UiMessages } from '@/lib/messages';
+import { SITE_URL } from '@/lib/site-url';
 
 interface DeliveryBadgesProps {
   is_saas: boolean;
@@ -50,10 +51,9 @@ export function AppCatalog({ header_section, apps, locale }: Readonly<AppCatalog
   if (!apps || apps.length === 0) return null;
 
   const messages = getUiMessages(locale).catalog;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
   const absoluteUrl = (url?: string | null) => {
     if (!url) return undefined;
-    return isInternal(url) ? `${siteUrl}/${locale}${url}` : url;
+    return isInternal(url) ? `${SITE_URL}/${locale}${url}` : url;
   };
 
   const jsonLd = {
