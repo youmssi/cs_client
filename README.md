@@ -17,12 +17,12 @@ A modern, high-performance Next.js 16 frontend application for MRVIN100, built w
 
 ## 📋 Tech Stack
 
-- **Framework**: Next.js 16.0.1
+- **Framework**: Next.js 16.5
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS 4
 - **UI Components**: shadcn/ui (Radix UI)
 - **Animations**: Framer Motion 12
-- **CMS**: Strapi 5 (cs_cms)
+- **CMS**: Strapi 5 (cs_cms), being replaced by Payload 3 inside this app: admin at `/admin`, content model in `cms/`, hosted on Vercel with Postgres (Neon) and Vercel Blob (see [docs/deployment.md](docs/deployment.md))
 - **State Management**: TanStack React Query 5
 - **RPC**: tRPC 11
 - **Forms**: React Hook Form 7
@@ -239,7 +239,7 @@ cs_client/
 │
 ├── components.json               # shadcn/ui config
 ├── eslint.config.mjs            # ESLint configuration
-├── middleware.ts                # Next.js middleware
+├── proxy.ts                     # Next.js proxy (locale redirects)
 ├── next.config.ts               # Next.js configuration
 ├── mprocs.yaml                  # Multi-process config
 ├── package.json

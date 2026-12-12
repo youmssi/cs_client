@@ -24,8 +24,9 @@ repository. Human contributors read it too. Tool-specific files (`CLAUDE.md`,
 - **Product:** mrvin100.de, the public site of MRVIN100 SARLU: dedicated
   engineering teams, the product catalog (Nbâh, Sany, Sukū, Jikū, Tûm, Coh0rt)
   and the company story. French and English.
-- **This repository:** the Next.js web app (App Router, `app/[locale]/…`).
-  Content comes from the CMS; see the README for the current data flow.
+- **This repository:** the Next.js web app (App Router, `app/(frontend)/[locale]/…`)
+  and its CMS (Payload, admin at `/admin`, model in `cms/`). See the README
+  for the current data flow and `docs/deployment.md` for hosting.
 - **Stack:** TypeScript 5, Next.js 16, React 19, Tailwind CSS 4, shadcn/ui
   (Radix), Framer Motion, pnpm. Keep dependencies on the latest stable,
   mutually compatible versions.
@@ -101,8 +102,10 @@ blocks the merge when one fails.
 ## 8. Repository map
 
 ```
-app/[locale]/(marketing)/   home, CMS pages ([slug]) and product pages (apps/[product])
+app/(frontend)/[locale]/    home, CMS pages ([slug]) and product pages (apps/[product])
+app/(payload)/              Payload admin (/admin) and REST API (/api/<collection>)
 app/api/                    revalidation webhook and data API
+cms/                        Payload collections, blocks, globals, migrations
 components/dynamic-zone/    one component per CMS block
 components/global/          navbar, footer, section header
 components/ui/              shadcn/ui primitives

@@ -12,11 +12,13 @@ function getLocale(request: NextRequest): string {
   return DEFAULT_LOCALE;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   if (
     pathname.startsWith('/api/') ||
+    pathname === '/admin' ||
+    pathname.startsWith('/admin/') ||
     pathname.startsWith('/_next/') ||
     pathname.startsWith('/static/') ||
     pathname.includes('.')
@@ -41,5 +43,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|static|.*\\..*).*)',],
+  // The Payload admin (/admin) is not localized.
+  matcher: ['/((?!api|admin|_next|static|.*\\..*).*)'],
 };

@@ -1,3 +1,4 @@
+import { withPayload } from '@payloadcms/next/withPayload';
 import type { NextConfig } from 'next';
 
 const SECURITY_HEADERS = [
@@ -12,7 +13,22 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // Do not write or rewrite AGENTS.md on `next dev`: the repository keeps its own.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
+  webpack: (webpackConfig) => {
+    // Payload's sources import `.js` paths that are `.ts` files on disk.
+    webpackConfig.resolve.extensionAlias = {
+      '.cjs': ['.cts', '.cjs'],
+      '.js': ['.ts', '.tsx', '.js', '.jsx'],
+      '.mjs': ['.mts', '.mjs'],
+    };
+    return webpackConfig;
+  },
   images: {
+    localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: [
       {
         protocol: 'http',
@@ -43,4 +59,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });

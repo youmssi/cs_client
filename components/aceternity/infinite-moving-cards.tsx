@@ -22,29 +22,27 @@ export function InfiniteMovingCards({
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [start, setStart] = useState(false);
 
+  // Duplicate the items once so the loop is seamless, then start the animation on the next frame.
   useEffect(() => {
-    addAnimation();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const container = containerRef.current;
+    const scroller = scrollerRef.current;
+    if (!container || !scroller) return;
+    const clones = Array.from(scroller.children).map((item) => scroller.appendChild(item.cloneNode(true) as Element));
 
-  function addAnimation() {
-    if (!containerRef.current || !scrollerRef.current) return;
-    const scrollerContent = Array.from(scrollerRef.current.children);
-    scrollerContent.forEach((item) => {
-      const dup = item.cloneNode(true);
-      scrollerRef.current?.appendChild(dup);
-    });
-
-    containerRef.current.style.setProperty(
+    container.style.setProperty(
       "--animation-direction",
       direction === "left" ? "forwards" : "reverse"
     );
-    containerRef.current.style.setProperty(
+    container.style.setProperty(
       "--animation-duration",
       speed === "fast" ? "20s" : speed === "normal" ? "40s" : "80s"
     );
-    setStart(true);
-  }
+    const frame = requestAnimationFrame(() => setStart(true));
+    return () => {
+      cancelAnimationFrame(frame);
+      clones.forEach((clone) => clone.remove());
+    };
+  }, [direction, speed]);
 
   return (
     <div

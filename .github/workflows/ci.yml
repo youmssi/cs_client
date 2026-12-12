@@ -18,6 +18,9 @@ jobs:
       CMS_URL: http://127.0.0.1:9
       NEXT_PUBLIC_CMS_URL: http://127.0.0.1:9
       NEXT_PUBLIC_SITE_URL: https://mrvin100.de
+      # Required public settings (see env.example); test values, not secrets.
+      NEXT_PUBLIC_BOOKING_URL: https://cal.com/mrvin100/discovery
+      NEXT_PUBLIC_CONTACT_EMAIL: contact@mrvin100.de
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4

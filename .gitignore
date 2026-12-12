@@ -42,3 +42,5 @@ next-env.d.ts
 
 # mprocs
 mprocs.log
+# payload: uploads stored on disk when BLOB_READ_WRITE_TOKEN is not set
+/media
