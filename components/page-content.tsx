@@ -4,7 +4,7 @@ import type { Page } from '@/types';
 
 interface PageContentProps {
   page: Page | null;
-  locale?: string;
+  locale: string;
 }
 
 export function PageContent({ page, locale }: Readonly<PageContentProps>) {

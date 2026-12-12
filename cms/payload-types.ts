@@ -596,7 +596,6 @@ export interface ProductPage {
   demo_url?: string | null;
   demo_video_url?: string | null;
   repository_url?: string | null;
-  pricing_currency?: ('USD' | 'EUR' | 'XAF' | 'XOF' | 'GNF') | null;
   featured_in_catalog?: boolean | null;
   sort_order?: number | null;
   compliance_tags?: string[] | null;
@@ -1332,7 +1331,6 @@ export interface ProductPagesSelect<T extends boolean = true> {
   demo_url?: T;
   demo_video_url?: T;
   repository_url?: T;
-  pricing_currency?: T;
   featured_in_catalog?: T;
   sort_order?: T;
   compliance_tags?: T;
@@ -1756,7 +1754,7 @@ export interface Site {
       | null;
     social_links?:
       | {
-          platform: 'linkedin' | 'x' | 'github' | 'discord';
+          platform: 'linkedin' | 'facebook' | 'x' | 'github' | 'discord';
           url: string;
           label?: string | null;
           id?: string | null;

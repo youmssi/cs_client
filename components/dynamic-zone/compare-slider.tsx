@@ -38,8 +38,6 @@ export function CompareSlider({ header_section, pairs, accentColor }: Readonly<C
         <div className="flex flex-col items-center mb-10 md:mb-14">
           <SectionHeader
             header={header_section}
-            defaultHeading="Replace what slows you down"
-            defaultSubHeading="Drag the slider to see what changes when you move from legacy workflows to a production system."
           />
         </div>
 

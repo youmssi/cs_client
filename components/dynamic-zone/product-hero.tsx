@@ -7,7 +7,8 @@ import { CtaLink } from "@/features/booking";
 import { Spotlight } from "@/components/aceternity/spotlight";
 import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
-import { cn, PRODUCT_STATUS_LABEL } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { getUiMessages } from "@/lib/messages";
 import type { ProductHeroBlock } from "@/types";
 
 interface ProductHeroProps extends ProductHeroBlock {
@@ -17,6 +18,7 @@ interface ProductHeroProps extends ProductHeroBlock {
   version?: string | null;
   accentColor?: string | null;
   complianceTags?: string[] | null;
+  locale?: string;
 }
 
 const TRUSTED_EMBED_HOSTS = new Set([
@@ -55,7 +57,9 @@ export function ProductHero({
   version,
   accentColor,
   complianceTags,
+  locale,
 }: Readonly<ProductHeroProps>) {
+  const statusLabels = getUiMessages(locale).product.status;
   const logoUrl = productLogo ? getMediaUrl(productLogo) : null;
   const previewUrl = preview_image ? getMediaUrl(preview_image) : null;
   const showStatus = show_status_pill !== false && status;
@@ -98,7 +102,7 @@ export function ProductHero({
                     backgroundColor: `color-mix(in oklch, ${accentColor ?? DEFAULT_PRODUCT_ACCENT} 10%, transparent)`,
                   }}
                 >
-                  {PRODUCT_STATUS_LABEL[status as string] ?? status}
+                  {statusLabels[status as string] ?? status}
                 </span>
               )}
               {version && (

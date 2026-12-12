@@ -54,8 +54,6 @@ export function EcosystemShowcase({
 
         <SectionHeader
           header={header_section}
-          defaultHeading="Built for complex institutional environments"
-          defaultSubHeading="Our systems are designed for the operational reality of large organizations — not proof-of-concepts, but production infrastructure."
         />
 
         {/* Industry pills */}

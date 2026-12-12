@@ -65,3 +65,18 @@ STRAPI_URL=… STRAPI_TOKEN=… pnpm payload run scripts/import-strapi.ts
 
 The script stops if the database already has content; `IMPORT_REPLACE=1`
 deletes that content first. Users are not touched.
+
+## Content scripts
+
+Corrections that touch many pages at once are versioned as scripts in
+`scripts/content/` (one per story, for example `cs-9.ts`). Each script can run
+more than once. Run it after the deployment that ships its migrations:
+
+```bash
+DATABASE_URL=… PAYLOAD_SECRET=… pnpm payload run scripts/content/cs-9.ts
+```
+
+A script writes outside the running site, so pages keep their cached content
+for up to an hour. To show the change at once, save any document in the admin
+(its hook refreshes the cache tag `cms`), or invalidate the tag `cms` in the
+Vercel project's cache settings.

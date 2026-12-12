@@ -50,8 +50,6 @@ export function UseCases({ header_section, cases, accentColor }: Readonly<UseCas
         <div className="flex flex-col items-center mb-12 md:mb-16">
           <SectionHeader
             header={header_section}
-            defaultHeading="Designed for the people who run the institution"
-            defaultSubHeading="Every role gets a workflow that matches their daily reality."
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

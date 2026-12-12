@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/global/section-header";
 import { getCaller } from "@/trpc/server";
 import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT, DEFAULT_LOCALE } from "@/lib/constants";
-import { PRODUCT_STATUS_LABEL } from "@/lib/utils";
+import { getUiMessages } from "@/lib/messages";
 import type { ProductGridBlock, ProductPageListItem } from "@/types";
 
 interface ProductGridProps extends ProductGridBlock {
@@ -20,6 +20,7 @@ export async function ProductGrid({
   locale,
 }: Readonly<ProductGridProps>) {
   const resolvedLocale = locale ?? DEFAULT_LOCALE;
+  const messages = getUiMessages(resolvedLocale).product;
 
   let products: ProductPageListItem[] = [];
   try {
@@ -40,8 +41,6 @@ export async function ProductGrid({
         <div className="flex flex-col items-center mb-12 md:mb-16">
           <SectionHeader
             header={header_section}
-            defaultHeading="Our software products"
-            defaultSubHeading="Production-grade systems built for African institutional realities."
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -73,7 +72,7 @@ export async function ProductGrid({
                           backgroundColor: `color-mix(in oklch, ${accent} 12%, transparent)`,
                         }}
                       >
-                        {PRODUCT_STATUS_LABEL[product.release_status] ?? product.release_status}
+                        {messages.status[product.release_status] ?? product.release_status}
                       </span>
                     )}
                   </div>
@@ -84,7 +83,7 @@ export async function ProductGrid({
                     className="flex items-center gap-2 text-sm font-medium mt-2 group-hover:gap-3 transition-all"
                     style={{ color: accent }}
                   >
-                    <span>{cta_label ?? "Learn more"}</span>
+                    <span>{cta_label || messages.learnMore}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </div>
                 </div>

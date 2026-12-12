@@ -82,7 +82,7 @@ export function DynamicZoneManager({
           }
           case "dynamic-zone.pricing": {
             const props = block;
-            return <Pricing key={`pricing-${block.id}-${index}`} {...props} />;
+            return <Pricing key={`pricing-${block.id}-${index}`} {...props} locale={locale} />;
           }
           case "dynamic-zone.dashboard-showcase": {
             const props = block;
@@ -103,7 +103,7 @@ export function DynamicZoneManager({
           }
           case "dynamic-zone.custom-budget": {
             const props = block;
-            return <CustomBudget key={`custom-budget-${block.id}-${index}`} {...props} />;
+            return <CustomBudget key={`custom-budget-${block.id}-${index}`} {...props} locale={locale} />;
           }
           case "blocks.story": {
             const props = block;
@@ -111,7 +111,7 @@ export function DynamicZoneManager({
           }
           case "dynamic-zone.app-catalog": {
             const props = block;
-            return <AppCatalog key={`app-catalog-${block.id}-${index}`} {...props} />;
+            return <AppCatalog key={`app-catalog-${block.id}-${index}`} {...props} locale={locale} />;
           }
           case "dynamic-zone.ecosystem-showcase": {
             const props = block;
@@ -132,6 +132,7 @@ export function DynamicZoneManager({
                 version={productContext?.version}
                 accentColor={accentColor}
                 complianceTags={productContext?.complianceTags}
+                locale={locale}
               />
             );
           }
@@ -139,7 +140,7 @@ export function DynamicZoneManager({
             return <StatsBar key={`stats-bar-${block.id}-${index}`} {...block} accentColor={accentColor} />;
           }
           case "dynamic-zone.feature-deep-dive": {
-            return <FeatureDeepDive key={`feature-deep-dive-${block.id}-${index}`} {...block} accentColor={accentColor} />;
+            return <FeatureDeepDive key={`feature-deep-dive-${block.id}-${index}`} {...block} accentColor={accentColor} locale={locale} />;
           }
           case "dynamic-zone.tech-stack": {
             return <TechStack key={`tech-stack-${block.id}-${index}`} {...block} accentColor={accentColor} />;

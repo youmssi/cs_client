@@ -61,7 +61,7 @@ export default async function HomePage({ params }: Readonly<PageProps>) {
       <JsonLd data={jsonLd} />
       <ErrorBoundary fallback={<ErrorView message="Failed to load home page. Please check that content is created in the CMS." />}>
         <main>
-          <PageContent page={page} />
+          <PageContent page={page} locale={locale} />
         </main>
       </ErrorBoundary>
     </HydrateClient>
