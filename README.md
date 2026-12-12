@@ -22,7 +22,7 @@ A modern, high-performance Next.js 16 frontend application for MRVIN100, built w
 - **Styling**: Tailwind CSS 4
 - **UI Components**: shadcn/ui (Radix UI)
 - **Animations**: Framer Motion 12
-- **CMS**: Strapi 5 (cs_cms)
+- **CMS**: Strapi 5 (cs_cms), being replaced by Payload 3 inside this app: admin at `/admin`, content model in `cms/`, hosting on Cloudflare Workers with D1 and R2 (see [docs/cloudflare.md](docs/cloudflare.md))
 - **State Management**: TanStack React Query 5
 - **RPC**: tRPC 11
 - **Forms**: React Hook Form 7

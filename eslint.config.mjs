@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated: Cloudflare build output, local emulation, Payload and wrangler types, migrations.
+    ".open-next/**",
+    ".wrangler/**",
+    "cloudflare-env.d.ts",
+    "cms/payload-types.ts",
+    "cms/migrations/**",
+    "app/(payload)/admin/importMap.js",
   ]),
 ]);
 
