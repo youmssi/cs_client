@@ -18,8 +18,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
-  // Packages with code specific to the Workers runtime (workerd).
-  serverExternalPackages: ['jose', 'pg-cloudflare'],
   webpack: (webpackConfig) => {
     // Payload's sources import `.js` paths that are `.ts` files on disk.
     webpackConfig.resolve.extensionAlias = {

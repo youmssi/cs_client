@@ -1,23 +1,31 @@
-### CS-7 — Payload CMS runs inside the site, ready for Cloudflare
+### CS-7 — Payload CMS runs inside the site, ready for Vercel
 
 **Type:** feature  ·  **Repos:** cs_client  ·  **Dependencies:** CS-4 (CI job)  ·  **Size:** L
 
 #### Why
 
 The content lives in a separate Strapi app (cs_cms) with its own hosting and
-database. We move to Payload inside the Next.js app, hosted on Cloudflare
-Workers with D1 (database) and R2 (files), so the site and its CMS are one
-deployment.
+database. We move to Payload inside the Next.js app, so the site and its CMS
+are one deployment on Vercel, with Postgres on Neon and files on Vercel Blob.
 
 This story lays the foundation only. The site keeps reading from Strapi until
 CS-8 migrates the content and switches the pages to Payload.
 
 #### Decision
 
-- Next.js 16.0 → 16.5.1 and React 19.3.1, required by Payload 3.96 and
-  OpenNext for Cloudflare.
+- Hosting: Vercel. Cloudflare Workers (D1 + R2) was built first and dropped:
+  production runs on Vercel, which runs Payload natively.
+- Database: Postgres on Neon (`DATABASE_URL`, pooled connection), in the
+  existing `cs_cms` Neon project (us-east-1, next to Vercel's default region).
+  The schema changes only through committed migrations (`push: false`); Vercel
+  runs `payload migrate` before each build (`vercel-build`).
+- Files: Vercel Blob (`BLOB_READ_WRITE_TOKEN`). The admin uploads straight to
+  Blob, avoiding Vercel's 4.5 MB request body limit. Without a token
+  (local development) files are stored in `./media`.
+- Next.js 16.0 → 16.5.1 and React 19.3.1, required by Payload 3.96.
+  `middleware.ts` becomes `proxy.ts`, the Next 16 name.
 - Payload admin at `/admin`, REST API at `/api/<collection>`. GraphQL is off:
-  it is not guaranteed on Workers and nothing uses it.
+  nothing uses it.
 - The site moves into `app/(frontend)`, the admin into `app/(payload)`: each
   needs its own root layout.
 - Content model mirrors Strapi so CS-8 only needs a thin adapter:
@@ -26,42 +34,26 @@ CS-8 migrates the content and switches the pages to Payload.
   `url`, `CTAs` becomes `ctas`, SEO fields become `meta_title` etc.
 - French is the default locale, English the second one; localized fields match
   Strapi (whole block layouts are per locale).
-- Blocks are stored as JSON (`blocksAsJSON`): 27 tables instead of hundreds,
-  one read per page. Relations inside blocks are still populated.
-- Markdown stays plain text (story block) instead of a rich-text editor,
-  which keeps the Worker smaller and the front unchanged.
+- Blocks are stored as JSON (`blocksAsJSON`): one read per page instead of a
+  table per block type. Relations inside blocks are still populated.
+- Markdown stays plain text (story block), which keeps the front unchanged.
 - Product prices default to USD and GNF is available (company overview D5/D6).
-- `middleware.ts` is kept rather than renamed to `proxy.ts`: `proxy` runs on
-  Node.js, which OpenNext supports on Cloudflare only as an experiment.
 - Next 16.5 writes an `AGENTS.md` on `next dev`; this is turned off
   (`agentRules`, `experimental.agentUpgrade`).
-
-#### Measurements
-
-| What | Result |
-|---|---|
-| Worker size (wrangler dry run) | **16.1 MiB uncompressed**, 3.84 MiB gzip |
-| Size limit, Free and Paid | 64 MiB uncompressed; no compressed limit (Cloudflare limits page, 2026-11-25) — **fits both plans** |
-| CPU time per request | Free 10 ms, Paid 30 s by default — to measure once deployed |
-| Local workerd run | admin, sign-in, REST API, D1, R2 and FR/EN pages all respond |
-
-The 3 MB (Free) / 10 MB (Paid) compressed limits quoted by the Payload
-template are no longer in Cloudflare's documentation. CPU time can only be measured once deployed.
 
 #### Acceptance criteria
 
 - [x] `/admin` works in French, with first-user sign-up and sign-in
 - [x] Pages, product pages, apps, FAQs, logos, media and the site global can be edited
 - [x] FR and EN content are stored separately; relations inside blocks are returned populated
-- [x] Uploads are stored in R2 and served from `/api/media/file/<name>`
-- [x] An initial D1 migration is committed
-- [x] `pnpm build` and the OpenNext build pass; the site still renders from Strapi
-- [x] The Worker runs locally in workerd
-- [x] Worker size measured against the plan limits
+- [x] Uploads are stored in Vercel Blob (on disk locally) and served from `/api/media/file/<name>`
+- [x] An initial Postgres migration is committed
+- [x] `pnpm build` passes without a database or secrets; the site still renders from Strapi
+- [x] Deployment steps documented in `docs/deployment.md`
 
 #### Out of scope
 
 - Content migration from Strapi and switching the pages to Payload (CS-8)
 - French field labels in the admin (CS-8)
-- Creating the Cloudflare resources and deploying (needs the account owner)
+- Creating the Vercel project, Neon database and Blob store (needs the account owner)
 - Email adapter for password resets

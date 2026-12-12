@@ -2,8 +2,8 @@ import type { CollectionConfig } from 'payload';
 import { anyone, authenticated } from '../access';
 
 /**
- * Images stored in R2. Workers cannot run sharp, so there is no cropping,
- * focal point or generated sizes: images are resized when displayed.
+ * Images stored in Vercel Blob (on disk locally). No cropping, focal point or
+ * generated sizes: next/image resizes them when displayed.
  */
 export const Media: CollectionConfig = {
   slug: 'media',

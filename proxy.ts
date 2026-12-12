@@ -12,12 +12,7 @@ function getLocale(request: NextRequest): string {
   return DEFAULT_LOCALE;
 }
 
-/*
- * Kept as `middleware` (deprecated in Next 16 in favour of `proxy`) on purpose:
- * `proxy` runs on Node.js, which OpenNext supports on Cloudflare only as an
- * experiment, while `middleware` runs on the edge runtime it supports fully.
- */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   if (
