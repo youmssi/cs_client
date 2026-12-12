@@ -1,25 +1,26 @@
 import { ANCHORS } from "@/lib/constants";
 import type { BentoGridBlock } from "@/types";
 import { BrillanceBadge } from "@/components/brillance/badge";
+import { getUiMessages, type UiMessages } from "@/lib/messages";
 
 import SmartSimpleBrilliant from "@/components/brillance/illustrations/smart-simple-brilliant";
 import YourWorkInSync from "@/components/brillance/illustrations/your-work-in-sync";
 import EffortlessIntegration from "@/components/brillance/illustrations/effortless-integration";
 import NumbersThatSpeak from "@/components/brillance/illustrations/numbers-that-speak";
 
-function renderBentoIllustration(illustration?: string) {
+function renderBentoIllustration(labels: UiMessages["illustrations"], illustration?: string) {
   switch (illustration) {
     case "smart-simple-brilliant": {
       return (
         <div className="w-full h-[200px] sm:h-[250px] md:h-[300px] rounded-lg flex items-center justify-center overflow-hidden">
-          <SmartSimpleBrilliant width="100%" height="100%" theme="light" className="scale-50 sm:scale-65 md:scale-75 lg:scale-90" />
+          <SmartSimpleBrilliant labels={labels.brief} width="100%" height="100%" theme="light" className="scale-50 sm:scale-65 md:scale-75 lg:scale-90" />
         </div>
       );
     }
     case "your-work-in-sync": {
       return (
         <div className="w-full h-[200px] sm:h-[250px] md:h-[300px] rounded-lg flex overflow-hidden text-right items-center justify-center">
-          <YourWorkInSync width={400} height={250} theme="light" className="scale-60 sm:scale-75 md:scale-90" />
+          <YourWorkInSync labels={labels.match} width={400} height={250} theme="light" className="scale-60 sm:scale-75 md:scale-90" />
         </div>
       );
     }
@@ -27,7 +28,7 @@ function renderBentoIllustration(illustration?: string) {
       return (
         <div className="w-full h-[200px] sm:h-[250px] md:h-[300px] rounded-lg flex overflow-hidden justify-center items-center relative bg-transparent">
           <div className="w-full h-full flex items-center justify-center bg-transparent">
-            <EffortlessIntegration width={400} height={250} className="max-w-full max-h-full" />
+            <EffortlessIntegration labels={labels.sprint} width={400} height={250} className="max-w-full max-h-full" />
           </div>
           <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-brand-surface to-transparent pointer-events-none" />
         </div>
@@ -37,7 +38,7 @@ function renderBentoIllustration(illustration?: string) {
       return (
         <div className="w-full h-[200px] sm:h-[250px] md:h-[300px] rounded-lg flex overflow-hidden items-center justify-center relative">
           <div className="absolute inset-0 flex items-center justify-center">
-            <NumbersThatSpeak width="100%" height="100%" theme="light" className="w-full h-full object-contain" />
+            <NumbersThatSpeak labels={labels.delivery} width="100%" height="100%" theme="light" className="w-full h-full object-contain" />
           </div>
           <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-brand-surface to-transparent pointer-events-none" />
         </div>
@@ -49,13 +50,16 @@ function renderBentoIllustration(illustration?: string) {
   }
 }
 
-export function BentoGrid({ header_section, items }: Readonly<BentoGridBlock>) {
+interface BentoGridProps extends BentoGridBlock {
+  locale?: string;
+}
+
+export function BentoGrid({ header_section, items, locale }: Readonly<BentoGridProps>) {
+  const labels = getUiMessages(locale).illustrations;
   const badgeVariant = header_section?.badge?.variant ?? "grid";
-  const badgeText = header_section?.badge?.text ?? "Bento Grid";
-  const title = header_section?.heading ?? "Built for absolute clarity and focused work";
-  const subtitle =
-    header_section?.sub_heading ??
-    "Stay focused with tools that organize, connect\nand turn information into confident decisions.";
+  const badgeText = header_section?.badge?.text;
+  const title = header_section?.heading;
+  const subtitle = header_section?.sub_heading ?? "";
 
   const list = (items ?? []).slice(0, 4);
 
@@ -65,9 +69,11 @@ export function BentoGrid({ header_section, items }: Readonly<BentoGridBlock>) {
         <div className="w-full max-w-[616px] lg:w-[616px] px-4 sm:px-6 py-4 sm:py-5 shadow-[0px_2px_4px_rgba(50,45,43,0.06)] overflow-hidden rounded-lg flex flex-col justify-start items-center gap-3 sm:gap-4 shadow-none">
           {badgeText ? <BrillanceBadge iconVariant={badgeVariant} text={badgeText} /> : null}
 
-          <div className="w-full max-w-[598.06px] lg:w-[598.06px] text-center flex justify-center flex-col text-brand-dark text-xl sm:text-2xl md:text-3xl lg:text-5xl font-semibold leading-tight md:leading-[60px] font-sans tracking-tight">
-            {title}
-          </div>
+          {title ? (
+            <h2 className="w-full max-w-[598.06px] lg:w-[598.06px] text-center flex justify-center flex-col text-brand-dark text-xl sm:text-2xl md:text-3xl lg:text-5xl font-semibold leading-tight md:leading-[60px] font-sans tracking-tight">
+              {title}
+            </h2>
+          ) : null}
 
           <div className="self-stretch text-center text-brand-text text-sm sm:text-base font-normal leading-6 sm:leading-7 font-sans">
             {subtitle.split("\n").map((line, idx) => (
@@ -111,7 +117,7 @@ export function BentoGrid({ header_section, items }: Readonly<BentoGridBlock>) {
                   <h3 className="text-brand-ink text-lg sm:text-xl font-semibold leading-tight font-sans">{item.title}</h3>
                   <p className="text-brand-text text-sm md:text-base font-normal leading-relaxed font-sans">{item.description}</p>
                 </div>
-                {renderBentoIllustration(item.illustration)}
+                {renderBentoIllustration(labels, item.illustration)}
               </div>
             );
           })}

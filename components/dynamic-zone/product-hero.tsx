@@ -87,7 +87,7 @@ export function ProductHero({
         >
           {logoUrl && (
             <div className="h-14 w-14 md:h-16 md:w-16 relative">
-              <Image src={logoUrl} alt={productName ?? "Product logo"} fill sizes="64px" className="object-contain" />
+              <Image src={logoUrl} alt={productName ?? ""} fill sizes="64px" className="object-contain" />
             </div>
           )}
 
@@ -131,7 +131,7 @@ export function ProductHero({
 
           {(primary_cta || secondary_cta) && (
             <div className="flex flex-col sm:flex-row gap-3 mt-2">
-              {primary_cta?.URL && (
+              {primary_cta?.URL && primary_cta.text && (
                 <Button
                   asChild
                   size="lg"
@@ -143,18 +143,18 @@ export function ProductHero({
                     target={primary_cta.target ?? "_self"}
                     rel={primary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {primary_cta.text ?? "Get started"}
+                    {primary_cta.text}
                   </CtaLink>
                 </Button>
               )}
-              {secondary_cta?.URL && (
+              {secondary_cta?.URL && secondary_cta.text && (
                 <Button asChild size="lg" variant="outline" className="border-brand-border">
                   <CtaLink
                     href={secondary_cta.URL}
                     target={secondary_cta.target ?? "_self"}
                     rel={secondary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {secondary_cta.text ?? "Watch demo"}
+                    {secondary_cta.text}
                   </CtaLink>
                 </Button>
               )}
@@ -190,7 +190,7 @@ export function ProductHero({
                 <div className="relative aspect-video bg-black">
                   <iframe
                     src={preview_video_url}
-                    title={`${productName ?? "Product"} preview`}
+                    title={productName ?? ""}
                     allow="autoplay; encrypted-media; picture-in-picture"
                     allowFullScreen
                     loading="lazy"
@@ -203,7 +203,7 @@ export function ProductHero({
                 <div className="relative aspect-video">
                   <Image
                     src={previewUrl}
-                    alt={`${productName ?? "Product"} preview`}
+                    alt={productName ?? ""}
                     fill
                     sizes="(min-width: 1024px) 1024px, 100vw"
                     className="object-cover"

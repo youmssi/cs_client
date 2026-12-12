@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ErrorBoundary } from 'react-error-boundary';
 import { ErrorView } from '@/components/state-views';
 import { PageContent } from '@/components/page-content';
@@ -7,6 +8,7 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { HydrateClient, getCaller } from '@/trpc/server';
 import { buildWebPageJsonLd, generateMetadataObject } from '@/lib/metadata';
 import { getLocalizedMetadata, getPageFallbackTitle } from '@/lib/constants';
+import { getUiMessages } from '@/lib/messages';
 
 const getCmsPage = cache(async (slug: string, locale: string) => {
   const caller = await getCaller();
@@ -21,7 +23,6 @@ function fallbackFor(locale: string, slug: string) {
 }
 
 export async function getCmsPageMetadata(locale: string, slug: string): Promise<Metadata> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
   const fallback = fallbackFor(locale, slug);
   try {
     const page = await getCmsPage(slug, locale);
@@ -29,7 +30,6 @@ export async function getCmsPageMetadata(locale: string, slug: string): Promise<
       locale,
       localizations: page?.localizations ?? [],
       slug,
-      siteUrl,
     });
   } catch {
     return fallback;
@@ -45,19 +45,20 @@ export async function CmsPage({ locale, slug }: Readonly<{ locale: string; slug:
     console.warn(`[CmsPage] Failed to load page ${slug} for locale ${locale}:`, error instanceof Error ? error.message : error);
   }
 
+  if (!page) notFound();
+
   const fallback = fallbackFor(locale, slug);
   const jsonLd = buildWebPageJsonLd({
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de',
     locale,
     slug,
-    title: page?.seo?.metaTitle || fallback.title,
-    description: page?.seo?.metaDescription || fallback.description,
+    title: page.seo?.metaTitle || fallback.title,
+    description: page.seo?.metaDescription || fallback.description,
   });
 
   return (
     <HydrateClient>
       <JsonLd data={jsonLd} />
-      <ErrorBoundary fallback={<ErrorView message={`Failed to load page '${slug}'. Please check that content is created in the CMS.`} />}>
+      <ErrorBoundary fallback={<ErrorView message={getUiMessages(locale).pageError} />}>
         <main>
           <PageContent page={page} locale={locale} />
         </main>

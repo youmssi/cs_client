@@ -21,7 +21,6 @@ const getHomePage = cache(async (locale: string) => {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
   const fallback = getLocalizedMetadata(locale);
   try {
     const page = await getHomePage(locale);
@@ -32,7 +31,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale,
       localizations: page?.localizations ?? [],
       slug: 'home',
-      siteUrl,
     });
   } catch {
     return { title: fallback.TITLE, description: fallback.DESCRIPTION };
@@ -50,7 +48,6 @@ export default async function HomePage({ params }: Readonly<PageProps>) {
 
   const fallback = getLocalizedMetadata(locale);
   const jsonLd = buildWebPageJsonLd({
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de',
     locale,
     title: page?.seo?.metaTitle || fallback.TITLE,
     description: page?.seo?.metaDescription || fallback.DESCRIPTION,

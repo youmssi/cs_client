@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { LocaleLink } from '@/components/locale-link';
 import { telHref } from '@/features/booking';
+import { DEFAULT_METADATA } from '@/lib/constants';
 import { getUiMessages } from '@/lib/messages';
 import type { Footer as FooterType, Link as LinkType, SocialLink as SocialLinkType } from '@/types';
 
@@ -60,7 +61,7 @@ export function Footer({ footer, locale }: Readonly<FooterProps>) {
           <div className="h-auto p-4 md:p-8 flex flex-col justify-start items-start gap-8">
             <div className="self-stretch flex justify-start items-center gap-3">
               <div className="text-center text-brand-dark text-xl font-semibold leading-4 font-sans">
-                {footer.logo?.company ?? 'Brand'}
+                {footer.logo?.company ?? DEFAULT_METADATA.SITE_NAME}
               </div>
             </div>
             {footer.description && (

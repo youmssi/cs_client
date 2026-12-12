@@ -10,8 +10,11 @@ import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { AppProvider } from '@/providers';
 import type { Global } from '@/types';
 import { generateLocaleStaticParams } from '@/lib/static-params';
-import { DEFAULT_METADATA, OG_LOCALE_MAP, getLocalizedMetadata } from '@/lib/constants';
+import { COMPANY, DEFAULT_METADATA, OG_LOCALE_MAP, getLocalizedMetadata } from '@/lib/constants';
+import { envClient } from '@/lib/env.client';
+import { getUiMessages } from '@/lib/messages';
 import { JsonLd } from '@/components/seo/json-ld';
+import { SITE_URL } from '@/lib/site-url';
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -48,7 +51,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function LocaleLayout({ children, params }: Readonly<LocaleLayoutProps>) {
   const { locale } = await params;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
 
   const caller = await getCaller();
   let globalData: Global = { seo: null, navbar: null, footer: null, localizations: [] };
@@ -63,17 +65,33 @@ export default async function LocaleLayout({ children, params }: Readonly<Locale
   const logoUrl = globalData.navbar?.logo?.image?.url
     ? (globalData.navbar.logo.image.url.startsWith('http')
         ? globalData.navbar.logo.image.url
-        : `${siteUrl}${globalData.navbar.logo.image.url}`)
-    : `${siteUrl}/mrvin100.svg`;
+        : `${SITE_URL}${globalData.navbar.logo.image.url}`)
+    : `${SITE_URL}/mrvin100.svg`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
+        '@id': `${SITE_URL}/#organization`,
         name: DEFAULT_METADATA.SITE_NAME,
-        url: siteUrl,
+        legalName: COMPANY.LEGAL_NAME,
+        taxID: COMPANY.TAX_ID,
+        identifier: COMPANY.RCCM,
+        url: SITE_URL,
+        email: envClient.NEXT_PUBLIC_CONTACT_EMAIL,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: COMPANY.ADDRESS.STREET,
+          addressLocality: `${COMPANY.ADDRESS.DISTRICT}, ${COMPANY.ADDRESS.CITY}`,
+          addressCountry: COMPANY.ADDRESS.COUNTRY,
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          email: envClient.NEXT_PUBLIC_CONTACT_EMAIL,
+          availableLanguage: ['fr', 'en'],
+        },
         logo: {
           '@type': 'ImageObject',
           url: logoUrl,
@@ -82,10 +100,10 @@ export default async function LocaleLayout({ children, params }: Readonly<Locale
       },
       {
         '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        url: siteUrl,
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
         name: DEFAULT_METADATA.SITE_NAME,
-        publisher: { '@id': `${siteUrl}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: locale,
       },
     ],
@@ -102,7 +120,7 @@ export default async function LocaleLayout({ children, params }: Readonly<Locale
         <NuqsAdapter>
           <AppProvider>
             <HydrateClient>
-              <ErrorBoundary fallback={<ErrorView message="Failed to load layout" />}>
+              <ErrorBoundary fallback={<ErrorView message={getUiMessages(locale).pageError} />}>
                 <LayoutContent globalData={globalData} locale={locale}>
                   {children}
                 </LayoutContent>

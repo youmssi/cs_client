@@ -7,12 +7,14 @@ import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { CompareSliderBlock } from "@/types";
+import type { UiMessages } from "@/lib/messages";
 
 interface CompareSliderProps extends CompareSliderBlock {
   accentColor?: string | null;
+  labels: UiMessages["compare"];
 }
 
-export function CompareSlider({ header_section, pairs, accentColor }: Readonly<CompareSliderProps>) {
+export function CompareSlider({ header_section, pairs, accentColor, labels }: Readonly<CompareSliderProps>) {
   const [activeIdx, setActiveIdx] = useState(0);
   const accent = accentColor ?? DEFAULT_PRODUCT_ACCENT;
 
@@ -93,8 +95,8 @@ export function CompareSlider({ header_section, pairs, accentColor }: Readonly<C
             key={activePair.id ?? safeIdx}
             firstImage={beforeUrl}
             secondImage={afterUrl}
-            firstLabel={activePair.before_label ?? "Before"}
-            secondLabel={activePair.after_label ?? "After"}
+            firstLabel={activePair.before_label ?? labels.before}
+            secondLabel={activePair.after_label ?? labels.after}
           />
         </div>
       </div>

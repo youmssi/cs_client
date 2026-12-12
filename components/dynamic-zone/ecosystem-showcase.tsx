@@ -88,7 +88,7 @@ export function EcosystemShowcase({
                   <div className="w-8 h-8 relative overflow-hidden">
                     <Image
                       src={logoUrl}
-                      alt={logo.company || 'Logo'}
+                      alt={logo.company ?? ''}
                       width={logo.image!.width ?? 32}
                       height={logo.image!.height ?? 32}
                       className="w-full h-full object-contain"

@@ -40,7 +40,7 @@ const text = {
     howItWorks: {
       badge: 'Comment ça marche',
       heading: 'Du besoin à la livraison en 4 étapes',
-      sub_heading: 'Un processus structuré pour les équipes enterprise : moins de friction, des livraisons à temps.',
+      sub_heading: 'Un processus structuré pour les entreprises : moins de friction, des livraisons à temps.',
       items: [
         ['Décrivez votre besoin', 'Partagez votre projet, votre stack et votre calendrier. Nous qualifions votre demande sous 72 heures.'],
         ['Nous composons votre équipe', 'Nous sélectionnons le bon profil dans notre réseau vérifié de développeurs basés en Afrique.'],
@@ -96,7 +96,7 @@ const text = {
         },
         {
           name: 'Premium',
-          description: 'Équipes senior ou spécialisées sur mesure + supervision du CEO. Pour les projets enterprise complexes.',
+          description: 'Équipes senior ou spécialisées sur mesure + supervision du CEO. Pour les projets complexes des grandes entreprises.',
           features: [
             'Équipe senior et spécialisée sur mesure',
             'Revue stratégique mensuelle avec le CEO',

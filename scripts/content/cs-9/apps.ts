@@ -15,7 +15,7 @@ export const appsPageText: Localized<Record<string, string>> = {
     '1.industries.5.name': 'Secteur public',
     '1.industries.6.name': 'RH et main-d’œuvre',
     '1.industries.7.name': 'Commerce',
-    '1.header_section.badge.text': 'Environnements enterprise',
+    '1.header_section.badge.text': 'Environnements professionnels',
     '2.header_section.badge.text': 'Nos systèmes',
     '3.modes.0.badge': 'SaaS',
     '3.modes.0.title': 'Logiciel en tant que service',
@@ -33,11 +33,11 @@ export const appsPageText: Localized<Record<string, string>> = {
 
 export const appsPageSeo: Localized<Seo> = {
   fr: {
-    meta_title: 'Systèmes enterprise',
+    meta_title: 'Systèmes pour les entreprises',
     meta_description:
       "Des systèmes logiciels prêts pour la production, conçus pour les institutions africaines : santé, éducation et au-delà. En SaaS, sur site ou en hybride.",
     keywords:
-      'systèmes enterprise Afrique, logiciel de gestion hospitalière, gestion des notes universitaires, relevés de notes, SaaS Afrique, logiciels de production',
+      'logiciels d\'entreprise Afrique, logiciel de gestion hospitalière, gestion des notes universitaires, relevés de notes, SaaS Afrique, logiciels de production',
   },
   en: {
     meta_title: 'Software systems',
