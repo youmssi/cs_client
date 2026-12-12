@@ -2,7 +2,7 @@ import type React from "react";
 
 import type { SocialProofBlock } from "@/types";
 import { BrillanceBadge } from "@/components/brillance/badge";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import Image from "next/image";
 
 export function SocialProof({ header_section, logos }: Readonly<SocialProofBlock>) {
@@ -75,7 +75,7 @@ export function SocialProof({ header_section, logos }: Readonly<SocialProofBlock
               >
                 <div className="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 relative shadow-[0px_-4px_8px_rgba(255,255,255,0.64)_inset] overflow-hidden rounded-full">
                   <Image
-                    src={getStrapiMediaUrl(logo.image?.url ?? undefined)}
+                    src={getMediaUrl(logo.image?.url ?? undefined)}
                     width={logo.image?.width ?? 100}
                     height={logo.image?.height ?? 100}
                     alt={logo.company || "Logo"}

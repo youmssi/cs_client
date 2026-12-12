@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import type { AppCatalogBlock } from '@/types';
 import { ANCHORS } from '@/lib/constants';
 import { SectionHeader } from '@/components/global/section-header';
-import { getStrapiMediaUrl } from '@/lib/media.strapi';
+import { getMediaUrl } from '@/lib/media';
 import { JsonLd } from '@/components/seo/json-ld';
 
 function DeliveryBadges({ is_saas, is_on_premise, is_hybrid }: {
@@ -63,7 +63,7 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-border">
           {apps.map((app) => {
-            const logoUrl = app.logo ? getStrapiMediaUrl(app.logo.url) : null;
+            const logoUrl = app.logo ? getMediaUrl(app.logo.url) : null;
 
             return (
               <div

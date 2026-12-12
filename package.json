@@ -14,9 +14,7 @@
     "generate:importmap": "payload generate:importmap",
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
-    "vercel-build": "payload migrate && pnpm build",
-    "dev:all": "mprocs",
-    "cms": "cd ../cs_cms && npm run develop"
+    "vercel-build": "payload migrate && pnpm build"
   },
   "dependencies": {
     "@calcom/embed-react": "1.5.3",

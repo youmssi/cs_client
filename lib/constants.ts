@@ -80,24 +80,8 @@ export const LOCALIZED_METADATA = {
 >;
 
 /**
- * API Endpoints
- * Using /clean endpoints for optimized, type-safe responses
- */
-
-export const API_ENDPOINTS = {
-  GLOBAL: '/api/global/clean',
-  PAGE: '/api/page/clean',
-  FAQS: '/api/faqs/clean',
-  LOGOS: '/api/logos/clean',
-  LOCALES: '/api/i18n/locales',
-  PRODUCT_PAGE: '/api/product-page/clean',
-  PRODUCT_PAGE_LIST: '/api/product-page/list-clean',
-} as const;
-
-/**
- * Supported locales — must match Strapi i18n configuration.
- * When adding a new locale in Strapi, add it here too.
- * First entry = default locale (must match isDefault:true in Strapi).
+ * Supported locales, for the site and the CMS (payload.config.ts).
+ * First entry = default locale.
  */
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = typeof LOCALES[number];

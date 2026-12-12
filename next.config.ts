@@ -28,25 +28,9 @@ const nextConfig: NextConfig = {
     return webpackConfig;
   },
   images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '1337',
-        pathname: '/uploads/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
-        pathname: '/**',
-      },
-      {
-        // Production Strapi host — add if CMS is on its own domain
-        protocol: 'https',
-        hostname: 'cs-cms.onrender.com',
-        pathname: '/uploads/**',
-      },
+      // Vercel Blob, where the CMS stores images in production
+      { protocol: 'https', hostname: '*.public.blob.vercel-storage.com', pathname: '/**' },
     ],
   },
   async headers() {

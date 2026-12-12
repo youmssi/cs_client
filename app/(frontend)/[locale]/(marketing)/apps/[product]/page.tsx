@@ -8,7 +8,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { generateMetadataObject } from '@/lib/metadata';
 import { DEFAULT_PRODUCT_ACCENT, LOCALES, getLocalizedMetadata } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/json-ld';
-import { getStrapiMediaUrl } from '@/lib/media.strapi';
+import { getMediaUrl } from '@/lib/media';
 import type { ProductPage } from '@/types';
 
 interface ProductPageRouteProps {
@@ -67,9 +67,7 @@ export default async function ProductPageRoute({ params }: Readonly<ProductPageR
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
   const canonical = `${siteUrl}/${locale}/apps/${page.slug}`;
-  const logoUrl = page.product_logo
-    ? getStrapiMediaUrl(page.product_logo as unknown as Record<string, unknown>)
-    : null;
+  const logoUrl = page.product_logo ? getMediaUrl(page.product_logo) : null;
 
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',

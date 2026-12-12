@@ -111,7 +111,7 @@ export interface PricingPlan {
   name: string | null;
   description: string | null;
   /**
-   * Prices are stored as numbers or numeric strings by Strapi.
+   * Prices are stored as text in the CMS; numbers are accepted too.
    */
   monthly_price: number | string | null;
   annual_price: number | string | null;

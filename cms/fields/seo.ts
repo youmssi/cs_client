@@ -10,8 +10,13 @@ export const seoField: Field = {
   label: 'SEO',
   localized: true,
   fields: [
-    { name: 'meta_title', type: 'text', maxLength: 70 },
-    { name: 'meta_description', type: 'textarea', maxLength: 180 },
+    { name: 'meta_title', type: 'text', maxLength: 90, admin: { description: 'Search results show about 60 characters.' } },
+    {
+      name: 'meta_description',
+      type: 'textarea',
+      maxLength: 200,
+      admin: { description: 'Search results show about 155 characters.' },
+    },
     { name: 'meta_image', type: 'upload', relationTo: 'media' },
     { name: 'keywords', type: 'textarea', admin: { description: 'Comma-separated.' } },
     { name: 'meta_robots', type: 'text', defaultValue: 'index, follow' },

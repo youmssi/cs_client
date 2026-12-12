@@ -13,6 +13,9 @@ import { Pages } from './cms/collections/pages';
 import { ProductPages } from './cms/collections/product-pages';
 import { Users } from './cms/collections/users';
 import { Site } from './cms/globals/site';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from './lib/constants';
+
+const LOCALE_LABELS: Record<Locale, string> = { fr: 'Français', en: 'English' };
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -28,11 +31,8 @@ export default buildConfig({
     fallbackLanguage: 'fr',
   },
   localization: {
-    locales: [
-      { code: 'fr', label: 'Français' },
-      { code: 'en', label: 'English' },
-    ],
-    defaultLocale: 'fr',
+    locales: LOCALES.map((code) => ({ code, label: LOCALE_LABELS[code] })),
+    defaultLocale: DEFAULT_LOCALE,
     fallback: true,
   },
   collections: [Pages, ProductPages, Apps, Faqs, Logos, Media, Users],
@@ -51,7 +51,8 @@ export default buildConfig({
     vercelBlobStorage({
       // Without a token (local development) files are stored on disk instead.
       token: process.env.BLOB_READ_WRITE_TOKEN,
-      collections: { media: true },
+      // Images are public: link to the Blob CDN instead of serving them through Payload.
+      collections: { media: { disablePayloadAccessControl: true } },
       // Same database schema with and without Blob.
       alwaysInsertFields: true,
       // The browser uploads to Blob directly: Vercel limits request bodies to 4.5 MB.

@@ -14,9 +14,6 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     env:
-      # The build must not depend on a live CMS: pages fall back to empty states.
-      CMS_URL: http://127.0.0.1:9
-      NEXT_PUBLIC_CMS_URL: http://127.0.0.1:9
       NEXT_PUBLIC_SITE_URL: https://mrvin100.de
       # Required public settings (see env.example); test values, not secrets.
       NEXT_PUBLIC_BOOKING_URL: https://cal.com/mrvin100/discovery

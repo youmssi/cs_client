@@ -103,7 +103,7 @@ export interface PricingBlock {
   id: number;
   /**
    * Preferred source of copy for the pricing section.
-   * Mirrors the `shared.heading` (Section Header) component in Strapi.
+   * Same shape as the Section Header used by other blocks.
    */
   header_section?: HeaderSection | null;
   frequency_toggle_label_monthly?: string | null;
@@ -117,7 +117,7 @@ export interface PricingBlock {
   price_unit_monthly?: string | null;
   price_unit_yearly?: string | null;
   /**
-   * Fully configurable pricing plans managed from Strapi.
+   * Fully configurable pricing plans managed from the CMS.
    */
   plans?: PricingPlan[] | null;
 }

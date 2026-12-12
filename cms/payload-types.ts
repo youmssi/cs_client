@@ -158,7 +158,13 @@ export interface Page {
       )[]
     | null;
   seo?: {
+    /**
+     * Search results show about 60 characters.
+     */
     meta_title?: string | null;
+    /**
+     * Search results show about 155 characters.
+     */
     meta_description?: string | null;
     meta_image?: (number | null) | Media;
     /**
@@ -617,7 +623,13 @@ export interface ProductPage {
       )[]
     | null;
   seo?: {
+    /**
+     * Search results show about 60 characters.
+     */
     meta_title?: string | null;
+    /**
+     * Search results show about 155 characters.
+     */
     meta_description?: string | null;
     meta_image?: (number | null) | Media;
     /**
@@ -1683,7 +1695,13 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Site {
   id: number;
   seo?: {
+    /**
+     * Search results show about 60 characters.
+     */
     meta_title?: string | null;
+    /**
+     * Search results show about 155 characters.
+     */
     meta_description?: string | null;
     meta_image?: (number | null) | Media;
     /**

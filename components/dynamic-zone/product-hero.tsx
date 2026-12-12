@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/features/booking";
 import { Spotlight } from "@/components/aceternity/spotlight";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
 import { cn, PRODUCT_STATUS_LABEL } from "@/lib/utils";
 import type { ProductHeroBlock } from "@/types";
@@ -56,8 +56,8 @@ export function ProductHero({
   accentColor,
   complianceTags,
 }: Readonly<ProductHeroProps>) {
-  const logoUrl = productLogo ? getStrapiMediaUrl(productLogo) : null;
-  const previewUrl = preview_image ? getStrapiMediaUrl(preview_image) : null;
+  const logoUrl = productLogo ? getMediaUrl(productLogo) : null;
+  const previewUrl = preview_image ? getMediaUrl(preview_image) : null;
   const showStatus = show_status_pill !== false && status;
 
   return (
