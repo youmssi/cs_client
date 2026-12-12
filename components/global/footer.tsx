@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { LocaleLink } from '@/components/locale-link';
+import { telHref } from '@/features/booking';
 import type { Footer as FooterType, Link as LinkType, SocialLink as SocialLinkType } from '@/types';
+
+/** "+237 658778110 (CM) · +224 614179276 (GN)" → one entry per number. */
+function splitPhones(value: string): string[] {
+  return value.split(/[·|,;]/).map((part) => part.trim()).filter(Boolean);
+}
 
 interface FooterProps {
   footer: FooterType;
@@ -86,7 +92,17 @@ export function Footer({ footer }: Readonly<FooterProps>) {
                   </a>
                 )}
                 {footer.contact_phones && (
-                  <span className="text-brand-dark/70">{footer.contact_phones}</span>
+                  <span className="flex flex-wrap gap-x-3 gap-y-1 text-brand-dark/70">
+                    {splitPhones(footer.contact_phones).map((phone) => (
+                      <a
+                        key={phone}
+                        href={telHref(phone)}
+                        className="whitespace-nowrap hover:text-brand-ink transition-colors"
+                      >
+                        {phone}
+                      </a>
+                    ))}
+                  </span>
                 )}
               </div>
             )}

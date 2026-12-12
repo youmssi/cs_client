@@ -20,8 +20,7 @@ export interface ProductPage {
   product_logo: Media | null;
   /**
    * Product release maturity (alpha / beta / ga / coming-soon).
-   * Named `release_status` because Strapi v5 reserves `status` as a top-level
-   * attribute for the Document Service draft/published state.
+   * Named `release_status` to keep it apart from a publication status.
    */
   release_status: ProductStatus;
   version: string | null;

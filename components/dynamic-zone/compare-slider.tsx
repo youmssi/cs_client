@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Compare } from "@/components/aceternity/compare";
 import { SectionHeader } from "@/components/global/section-header";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { CompareSliderBlock } from "@/types";
@@ -21,10 +21,10 @@ export function CompareSlider({ header_section, pairs, accentColor }: Readonly<C
   const safeIdx = Math.min(activeIdx, pairs.length - 1);
   const activePair = pairs[safeIdx];
   const beforeUrl = activePair.before_image
-    ? getStrapiMediaUrl(activePair.before_image)
+    ? getMediaUrl(activePair.before_image)
     : undefined;
   const afterUrl = activePair.after_image
-    ? getStrapiMediaUrl(activePair.after_image)
+    ? getMediaUrl(activePair.after_image)
     : undefined;
 
   const hasMultiple = pairs.length > 1;

@@ -14,7 +14,7 @@ import {
 import type { EcosystemShowcaseBlock } from '@/types';
 import { ANCHORS } from '@/lib/constants';
 import { SectionHeader } from '@/components/global/section-header';
-import { getStrapiMediaUrl } from '@/lib/media.strapi';
+import { getMediaUrl } from '@/lib/media';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   stethoscope: Stethoscope,
@@ -80,7 +80,7 @@ export function EcosystemShowcase({
         {hasLogos && (
           <div className="w-full flex flex-wrap justify-center items-center gap-6 md:gap-10 mt-2">
             {logos!.map((logo, index) => {
-              const logoUrl = logo.image ? getStrapiMediaUrl(logo.image.url) : null;
+              const logoUrl = logo.image ? getMediaUrl(logo.image.url) : null;
               if (!logoUrl) return null;
               return (
                 <div

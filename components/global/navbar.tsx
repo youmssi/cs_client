@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/resizable-navbar";
 import { useState } from "react";
 import { LocaleLink } from "@/components/locale-link";
+import { CtaLink } from "@/features/booking";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
@@ -65,9 +66,9 @@ export function Navbar({ navbar }: Readonly<NavbarProps>) {
                 variant={button.variant ? buttonVariantMap[button.variant] ?? "default" : "default"}
                 asChild
               >
-                <LocaleLink href={button.URL ?? "#"} target={button.target ?? "_self"}>
+                <CtaLink href={button.URL ?? "#"} target={button.target ?? "_self"}>
                   {button.text}
-                </LocaleLink>
+                </CtaLink>
               </Button>
             ))}
             <LocaleSwitcher className="h-9 px-3 rounded-md justify-center text-xs font-medium" />
@@ -102,13 +103,13 @@ export function Navbar({ navbar }: Readonly<NavbarProps>) {
                 variant={button.variant ? buttonVariantMap[button.variant] ?? "default" : "default"}
                 asChild
               >
-                <LocaleLink
+                <CtaLink
                   href={button.URL ?? "#"}
                   target={button.target ?? "_self"}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {button.text}
-                </LocaleLink>
+                </CtaLink>
               </Button>
             ))}
             <div className="w-full">

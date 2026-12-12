@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/lib/constants";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/types";
 import { MenuIcon, XIcon } from "lucide-react";
@@ -230,7 +230,7 @@ export const NavbarLogo: React.FC<{ logo: Logo }> = ({ logo }) => {
     >
       {!logo.image?.url ? (
         <Image
-          src={getStrapiMediaUrl(logo.image?.url ?? undefined)}
+          src={getMediaUrl(logo.image?.url ?? undefined)}
           alt={logo.company ?? "Company Logo"}
           width={logo.image?.width ?? 100}
           height={logo.image?.height ?? 40}

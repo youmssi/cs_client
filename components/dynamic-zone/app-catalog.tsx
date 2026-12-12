@@ -3,7 +3,8 @@ import { ChevronRight } from 'lucide-react';
 import type { AppCatalogBlock } from '@/types';
 import { ANCHORS } from '@/lib/constants';
 import { SectionHeader } from '@/components/global/section-header';
-import { getStrapiMediaUrl } from '@/lib/media.strapi';
+import { getMediaUrl } from '@/lib/media';
+import { JsonLd } from '@/components/seo/json-ld';
 
 function DeliveryBadges({ is_saas, is_on_premise, is_hybrid }: {
   is_saas: boolean;
@@ -52,10 +53,7 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
       id={ANCHORS.APPS_CATALOG}
       className="w-full flex justify-center items-start border-b border-brand-ink/12"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') }}
-      />
+      <JsonLd data={jsonLd} />
       <div className="flex-1 px-4 md:px-12 lg:px-24 py-16 md:py-20 flex flex-col items-center gap-10 md:gap-14">
         <SectionHeader
           header={header_section}
@@ -65,7 +63,7 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-border">
           {apps.map((app) => {
-            const logoUrl = app.logo ? getStrapiMediaUrl(app.logo.url) : null;
+            const logoUrl = app.logo ? getMediaUrl(app.logo.url) : null;
 
             return (
               <div

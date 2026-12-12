@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { LocaleLink } from "@/components/locale-link";
 import { SectionHeader } from "@/components/global/section-header";
 import { getCaller } from "@/trpc/server";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT, DEFAULT_LOCALE } from "@/lib/constants";
 import { PRODUCT_STATUS_LABEL } from "@/lib/utils";
 import type { ProductGridBlock, ProductPageListItem } from "@/types";
@@ -47,7 +47,7 @@ export async function ProductGrid({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {products.map((product) => {
             const logoUrl = product.product_logo
-              ? getStrapiMediaUrl(product.product_logo)
+              ? getMediaUrl(product.product_logo)
               : null;
             const accent = product.accent_color ?? DEFAULT_PRODUCT_ACCENT;
             return (
