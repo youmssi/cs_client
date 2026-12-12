@@ -10,7 +10,8 @@ import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { AppProvider } from '@/providers';
 import type { Global } from '@/types';
 import { generateLocaleStaticParams } from '@/lib/static-params';
-import { DEFAULT_METADATA, OG_LOCALE_MAP } from '@/lib/constants';
+import { DEFAULT_METADATA, OG_LOCALE_MAP, getLocalizedMetadata } from '@/lib/constants';
+import { JsonLd } from '@/components/seo/json-ld';
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -25,14 +26,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const fallback = getLocalizedMetadata(locale);
 
   return {
     title: {
-      default: DEFAULT_METADATA.TITLE,
+      default: `${DEFAULT_METADATA.SITE_NAME} — ${fallback.TITLE}`,
       template: `%s — ${DEFAULT_METADATA.SITE_NAME}`,
     },
-    description: DEFAULT_METADATA.DESCRIPTION,
-    keywords: DEFAULT_METADATA.KEYWORDS,
+    description: fallback.DESCRIPTION,
+    keywords: [...fallback.KEYWORDS],
     openGraph: {
       siteName: DEFAULT_METADATA.SITE_NAME,
       type: 'website',
@@ -110,10 +112,7 @@ export default async function LocaleLayout({ children, params }: Readonly<Locale
         </NuqsAdapter>
         <Toaster />
       </ThemeProvider>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') }}
-      />
+      <JsonLd data={jsonLd} />
     </TRPCReactProvider>
   );
 }

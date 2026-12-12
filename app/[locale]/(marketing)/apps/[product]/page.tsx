@@ -6,7 +6,8 @@ import { DynamicZoneManager } from '@/components/dynamic-zone/manager';
 import { HydrateClient, getCaller } from '@/trpc/server';
 import { ErrorBoundary } from 'react-error-boundary';
 import { generateMetadataObject } from '@/lib/metadata';
-import { DEFAULT_METADATA, DEFAULT_PRODUCT_ACCENT, LOCALES } from '@/lib/constants';
+import { DEFAULT_PRODUCT_ACCENT, LOCALES, getLocalizedMetadata } from '@/lib/constants';
+import { JsonLd } from '@/components/seo/json-ld';
 import { getStrapiMediaUrl } from '@/lib/media.strapi';
 import type { ProductPage } from '@/types';
 
@@ -30,14 +31,12 @@ const CATEGORY_TO_SCHEMA: Record<string, string> = {
 export async function generateMetadata({ params }: ProductPageRouteProps): Promise<Metadata> {
   const { product, locale } = await params;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
+  const fallback = getLocalizedMetadata(locale);
   try {
     const page = await getProductPage(product, locale);
-    const defaultTitle = page?.name
-      ? `${page.name} — ${page.tagline ?? DEFAULT_METADATA.SITE_NAME}`
-      : DEFAULT_METADATA.TITLE;
     return generateMetadataObject(
       page?.seo,
-      { title: defaultTitle, description: page?.tagline ?? DEFAULT_METADATA.DESCRIPTION },
+      { title: page?.name ?? fallback.TITLE, description: page?.tagline ?? fallback.DESCRIPTION },
       {
         locale,
         localizations: page?.localizations ?? [],
@@ -46,7 +45,7 @@ export async function generateMetadata({ params }: ProductPageRouteProps): Promi
       },
     );
   } catch {
-    return { title: DEFAULT_METADATA.TITLE, description: DEFAULT_METADATA.DESCRIPTION };
+    return { title: fallback.TITLE, description: fallback.DESCRIPTION };
   }
 }
 
@@ -101,12 +100,7 @@ export default async function ProductPageRoute({ params }: Readonly<ProductPageR
       <ErrorBoundary
         fallback={<ErrorView message={`Failed to render product page '${product}'.`} />}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-          }}
-        />
+        <JsonLd data={jsonLd} />
         <main
           style={
             { '--product-accent': page.accent_color ?? DEFAULT_PRODUCT_ACCENT } as React.CSSProperties
