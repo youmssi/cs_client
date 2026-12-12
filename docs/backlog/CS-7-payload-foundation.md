@@ -40,12 +40,13 @@ CS-8 migrates the content and switches the pages to Payload.
 
 | What | Result |
 |---|---|
-| Worker size (wrangler dry run) | 16.1 MiB raw, **3.84 MiB gzip** |
-| Workers Free limit | 3 MiB gzip — **does not fit** |
-| Workers Paid limit | 10 MiB gzip — fits |
+| Worker size (wrangler dry run) | **16.1 MiB uncompressed**, 3.84 MiB gzip |
+| Size limit, Free and Paid | 64 MiB uncompressed; no compressed limit (Cloudflare limits page, 2026-11-25) — **fits both plans** |
+| CPU time per request | Free 10 ms, Paid 30 s by default — to measure once deployed |
 | Local workerd run | admin, sign-in, REST API, D1, R2 and FR/EN pages all respond |
 
-CPU time can only be measured once deployed.
+The 3 MB (Free) / 10 MB (Paid) compressed limits quoted by the Payload
+template are no longer in Cloudflare's documentation. CPU time can only be measured once deployed.
 
 #### Acceptance criteria
 
@@ -56,7 +57,7 @@ CPU time can only be measured once deployed.
 - [x] An initial D1 migration is committed
 - [x] `pnpm build` and the OpenNext build pass; the site still renders from Strapi
 - [x] The Worker runs locally in workerd
-- [x] Worker size measured against the free and paid plans
+- [x] Worker size measured against the plan limits
 
 #### Out of scope
 

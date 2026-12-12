@@ -5,8 +5,10 @@ OpenNext. Content is stored in D1, uploaded files in R2.
 
 ## Plan
 
-The Worker is about 3.8 MiB gzip. Workers Free allows 3 MiB, so the account
-needs **Workers Paid**.
+The Worker is about 16 MiB uncompressed. Both Workers Free and Workers Paid
+accept up to 64 MiB uncompressed, so size is not the constraint. CPU time is:
+Workers Free allows 10 ms per request, Workers Paid 30 s by default. Start on
+Free; if pages fail with error 1102 (CPU limit exceeded), move to Paid.
 
 ## One-time setup
 
