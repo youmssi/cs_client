@@ -3,6 +3,7 @@
 import type { CustomBudgetBlock } from "@/types";
 import { ANCHORS } from "@/lib/constants";
 import { triggerSurvey, FORMBRICKS_ACTIONS } from "@/lib/formbricks";
+import { useBooking } from "@/features/booking";
 
 const DEFAULT_SIGNALS = ["No commitment", "Response within 48h", "Any budget considered"];
 
@@ -21,6 +22,14 @@ export function CustomBudget({
   cta_url,
 }: Readonly<CustomBudgetBlock>) {
   const signals = parseTrustSignals(trust_signals);
+  const { openBooking } = useBooking();
+
+  // The project form is a Formbricks survey; when it cannot open, the visitor
+  // gets the booking dialog (calendar, WhatsApp, phone, email) instead.
+  const handleSubmitProject = async () => {
+    const opened = await triggerSurvey(FORMBRICKS_ACTIONS.CUSTOM_PROJECT);
+    if (!opened) openBooking();
+  };
 
   return (
     <section
@@ -74,7 +83,8 @@ export function CustomBudget({
           </div>
 
           <button
-            onClick={() => triggerSurvey(FORMBRICKS_ACTIONS.CUSTOM_PROJECT)}
+            type="button"
+            onClick={handleSubmitProject}
             className="self-stretch px-4 py-3 bg-brand-ink text-brand-surface-raised text-sm font-medium text-center rounded-sm hover:bg-brand-dark transition-colors duration-200 cursor-pointer"
           >
             {cta_text ?? "Submit your project & budget"}

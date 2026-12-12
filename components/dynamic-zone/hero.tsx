@@ -2,7 +2,7 @@ import type { HeroBlock } from "@/types";
 import { ANCHORS } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { LocaleLink } from "@/components/locale-link";
+import { CtaLink } from "@/features/booking";
 
 export function Hero({ heading, sub_heading, CTAs }: Readonly<HeroBlock>) {
   return (
@@ -43,13 +43,13 @@ export function Hero({ heading, sub_heading, CTAs }: Readonly<HeroBlock>) {
                   size="default"
                   asChild
                 >
-                  <LocaleLink
+                  <CtaLink
                     href={cta.URL ?? "#"}
                     target={cta.target ?? "_self"}
                     rel={cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
                     {cta.text ?? "Get Started"}
-                  </LocaleLink>
+                  </CtaLink>
                 </Button>
               ))}
             </div>
