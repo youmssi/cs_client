@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { anyone, authenticated } from '../access';
 import { slugField } from '../fields/slug';
+import { revalidateContentHooks } from '../hooks/revalidate';
 
 export const APP_CATEGORIES = [
   'Healthcare',
@@ -18,6 +19,7 @@ export const APP_CATEGORIES = [
 /** Entries of the app catalog block. */
 export const Apps: CollectionConfig = {
   slug: 'apps',
+  hooks: revalidateContentHooks,
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'category', 'featured', 'sort_order'], group: 'Content' },
   defaultSort: 'sort_order',
   access: { read: anyone, create: authenticated, update: authenticated, delete: authenticated },

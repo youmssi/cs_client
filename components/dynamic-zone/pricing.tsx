@@ -66,7 +66,7 @@ export function Pricing({
   const monthlyLabel = frequency_toggle_label_monthly ?? "Part-time";
   const yearlyLabel = frequency_toggle_label_yearly ?? "Full-time";
 
-  // Per-card price suffix — Strapi-driven. The fallback preserves the existing
+  // Per-card price suffix — set in the CMS. The fallback preserves the existing
   // talent-home behaviour without requiring any admin change. Product pages
   // set these fields to empty string to hide the suffix row.
   const monthlyUnitLabel = price_unit_monthly ?? "per part-time (80h)";

@@ -104,7 +104,7 @@ blocks the merge when one fails.
 ```
 app/(frontend)/[locale]/    home, CMS pages ([slug]) and product pages (apps/[product])
 app/(payload)/              Payload admin (/admin) and REST API (/api/<collection>)
-app/api/                    revalidation webhook and data API
+app/api/                    tRPC data API
 cms/                        Payload collections, blocks, globals, migrations
 components/dynamic-zone/    one component per CMS block
 components/global/          navbar, footer, section header

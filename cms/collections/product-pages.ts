@@ -3,10 +3,12 @@ import { anyone, authenticated } from '../access';
 import { productBlocks } from '../blocks';
 import { seoField } from '../fields/seo';
 import { slugField } from '../fields/slug';
+import { revalidateContentHooks } from '../hooks/revalidate';
 
 /** Landing page of each MRVIN100 product, served at /apps/<slug>. */
 export const ProductPages: CollectionConfig = {
   slug: 'product-pages',
+  hooks: revalidateContentHooks,
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'release_status', 'featured_in_catalog', 'sort_order'],

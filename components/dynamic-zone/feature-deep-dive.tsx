@@ -10,7 +10,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import { cn, parseBullets } from "@/lib/utils";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
 import type { FeatureDeepDiveBlock, FeatureDeepDiveItem } from "@/types";
@@ -318,7 +318,7 @@ function Lightbox({
 }: Readonly<LightboxProps>) {
   const current = index !== null ? items[index] : null;
   const imageUrl = current?.image
-    ? getStrapiMediaUrl(current.image)
+    ? getMediaUrl(current.image)
     : null;
   const open = current !== null && imageUrl !== null;
   const total = items.length;

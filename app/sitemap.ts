@@ -3,8 +3,8 @@ import { generatePageStaticParams } from '@/lib/static-params';
 import { getCaller } from '@/trpc/server';
 import { LOCALES, DEFAULT_LOCALE } from '@/lib/constants';
 
-// ISR: regenerate at most every hour. Also cleared immediately by
-// revalidateTag('pages', 'max') when the Strapi webhook fires.
+// Regenerated at most every hour; the CMS reads behind it are also cleared
+// whenever content is saved in the admin (cache tag "cms").
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -24,12 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: { languages: homeAlternates },
   }));
 
-  // Dynamic pages from Strapi — refreshed on each ISR cycle or webhook trigger
+  // CMS pages
   const dynamicEntries: MetadataRoute.Sitemap = [];
   try {
     const allPageParams = await generatePageStaticParams();
 
-    // Group slugs by the locales that actually have them in Strapi
+    // Group slugs by the locales that actually have them
     const bySlug = new Map<string, Set<string>>();
     for (const { locale, slug } of allPageParams) {
       if (slug === 'home') continue;
@@ -59,8 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
   } catch (error) {
-    // Strapi unreachable — serve home pages only, log for monitoring
-    console.error('[sitemap] Failed to fetch dynamic pages from Strapi:', error);
+    // CMS unreachable — serve home pages only, log for monitoring
+    console.error('[sitemap] Failed to fetch CMS pages:', error);
   }
 
   // Product landing pages — /apps/[product] per locale
@@ -100,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
   } catch (error) {
-    console.error('[sitemap] Failed to fetch product pages from Strapi:', error);
+    console.error('[sitemap] Failed to fetch product pages:', error);
   }
 
   return [...homeEntries, ...dynamicEntries, ...productEntries];

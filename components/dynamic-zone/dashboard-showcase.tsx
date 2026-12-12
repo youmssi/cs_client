@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { DashboardShowcaseBlock } from "@/types";
-import { getStrapiMediaUrl } from "@/lib/media.strapi";
+import { getMediaUrl } from "@/lib/media";
 import Image from "next/image";
 
 export function DashboardShowcase({
@@ -20,15 +20,15 @@ export function DashboardShowcase({
 
   // Memoize image URLs - only calculate once when images change
   const primaryImageSrc = useMemo(
-    () => getStrapiMediaUrl(primary_image ?? undefined),
+    () => getMediaUrl(primary_image ?? undefined),
     [primary_image]
   );
   const secondaryImageSrc = useMemo(
-    () => getStrapiMediaUrl(secondary_image ?? undefined),
+    () => getMediaUrl(secondary_image ?? undefined),
     [secondary_image]
   );
   const tertiaryImageSrc = useMemo(
-    () => getStrapiMediaUrl(tertiary_image ?? undefined),
+    () => getMediaUrl(tertiary_image ?? undefined),
     [tertiary_image]
   );
 

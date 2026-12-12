@@ -2,10 +2,12 @@ import type { GlobalConfig } from 'payload';
 import { anyone, authenticated } from '../access';
 import { buttonArray, linkArray } from '../fields/link';
 import { seoField } from '../fields/seo';
+import { revalidateGlobalAfterChange } from '../hooks/revalidate';
 
 /** Site-wide settings: default SEO, navbar and footer. */
 export const Site: GlobalConfig = {
   slug: 'site',
+  hooks: { afterChange: [revalidateGlobalAfterChange] },
   label: 'Site',
   admin: { group: 'Content' },
   access: { read: anyone, update: authenticated },
