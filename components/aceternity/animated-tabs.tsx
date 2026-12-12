@@ -31,6 +31,14 @@ export function AnimatedTabs({
   const [active, setActive] = useState<string>(tabs[0]?.id ?? "");
   const tabRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
+  // Scroll the active tab into view on mobile horizontal scroller
+  useEffect(() => {
+    const el = tabRefs.current.get(active);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+  }, [active]);
+
   if (!tabs.length) return null;
 
   // ARIA tabs keyboard pattern — Left/Right move and activate
@@ -47,14 +55,6 @@ export function AnimatedTabs({
     // Focus the newly-active tab so subsequent keys keep working
     requestAnimationFrame(() => tabRefs.current.get(nextId)?.focus());
   };
-
-  // Scroll the active tab into view on mobile horizontal scroller
-  useEffect(() => {
-    const el = tabRefs.current.get(active);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
-    }
-  }, [active]);
 
   return (
     <div className={cn("w-full", className)}>

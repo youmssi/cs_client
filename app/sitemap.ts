@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Dynamic pages from Strapi — refreshed on each ISR cycle or webhook trigger
-  let dynamicEntries: MetadataRoute.Sitemap = [];
+  const dynamicEntries: MetadataRoute.Sitemap = [];
   try {
     const allPageParams = await generatePageStaticParams();
 
