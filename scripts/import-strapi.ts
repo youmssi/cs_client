@@ -12,8 +12,14 @@ import { getPayload, type Payload } from 'payload';
 import config from '../payload.config';
 import { LOCALES } from '../lib/constants';
 
-/** Writes happen outside Next.js: there is no page cache to refresh. */
-const context = { disableRevalidate: true };
+/**
+ * Writes happen outside Next.js: there is no page cache to refresh. A new
+ * object per call, because Payload keeps per-operation state in it (the
+ * storage plugin stores the uploaded file there).
+ */
+function context(): Record<string, unknown> {
+  return { disableRevalidate: true };
+}
 
 type Json = Record<string, unknown>;
 const CONTENT_COLLECTIONS = ['pages', 'product-pages', 'apps', 'faqs', 'logos', 'media'] as const;
@@ -85,7 +91,7 @@ class Importer {
       const { totalDocs } = await this.payload.count({ collection });
       if (totalDocs === 0) continue;
       if (!replace) throw new Error(`Collection ${collection} is not empty. Set IMPORT_REPLACE=1 to overwrite.`);
-      await this.payload.delete({ context, collection, where: { id: { exists: true } } });
+      await this.payload.delete({ context: context(), collection, where: { id: { exists: true } } });
       this.log(`emptied ${collection} (${totalDocs})`);
     }
   }
@@ -102,7 +108,7 @@ class Importer {
     const data = Buffer.from(await response.arrayBuffer());
 
     const doc = await this.payload.create({
-      context,
+      context: context(),
       collection: 'media',
       locale: 'fr',
       data: { alt: (file.alternativeText as string | null) || alt || null },
@@ -168,7 +174,7 @@ class Importer {
         continue;
       }
       const image = await this.importMedia(logo.image, logo.company as string);
-      const doc = await this.payload.create({ context, collection: 'logos', data: { company: logo.company as string, image } });
+      const doc = await this.payload.create({ context: context(), collection: 'logos', data: { company: logo.company as string, image } });
       this.ids.logos.set(logo.documentId as string, doc.id);
     }
     this.log(`logos: ${this.ids.logos.size}`);
@@ -183,9 +189,9 @@ class Importer {
         const fields = this.convert(pick(item)) as Json;
         const existing = this.ids[collection].get(item.documentId as string);
         if (existing) {
-          await this.payload.update({ context, collection, id: existing, locale, data: fields });
+          await this.payload.update({ context: context(), collection, id: existing, locale, data: fields });
         } else {
-          const doc = await this.payload.create({ context, collection, locale, data: fields as never });
+          const doc = await this.payload.create({ context: context(), collection, locale, data: fields as never });
           this.ids[collection].set(item.documentId as string, doc.id);
         }
       }
@@ -204,9 +210,9 @@ class Importer {
         const slug = page.slug as string;
         const existing = ids.get(slug);
         if (existing) {
-          await this.payload.update({ context, collection, id: existing, locale, data: fields });
+          await this.payload.update({ context: context(), collection, id: existing, locale, data: fields });
         } else {
-          const doc = await this.payload.create({ context, collection, locale, data: fields as never });
+          const doc = await this.payload.create({ context: context(), collection, locale, data: fields as never });
           ids.set(slug, doc.id);
         }
         this.log(`${collection} ${slug} (${locale})`);
@@ -225,7 +231,7 @@ class Importer {
       (data.navbar as Json).logo = logoId(navbar?.logo);
       (data.footer as Json).logo = logoId(footer?.logo);
       for (const link of ((data.footer as Json).social_links as Json[] | undefined) ?? []) delete link.target;
-      await this.payload.updateGlobal({ context, slug: 'site', locale, data });
+      await this.payload.updateGlobal({ context: context(), slug: 'site', locale, data });
       this.log(`site (${locale})`);
     }
   }
