@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import { FormbricksProvider } from "./formbricks.provider";
+import { BookingProvider } from "@/features/booking";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +10,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       <Suspense>
         <FormbricksProvider />
       </Suspense>
-      {children}
+      <BookingProvider>{children}</BookingProvider>
     </>
   );
 }

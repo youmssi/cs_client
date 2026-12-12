@@ -7,7 +7,7 @@ import type { PricingBlock, PricingPlan } from "@/types";
 import { ANCHORS } from "@/lib/constants";
 import { SectionHeader } from "@/components/global/section-header";
 import { Button } from "@/components/ui/button";
-import { triggerSurvey, FORMBRICKS_ACTIONS } from "@/lib/formbricks";
+import { useBooking } from "@/features/booking";
 
 interface NormalizedPrice {
   display: string;
@@ -208,6 +208,7 @@ function PricingCard({
   features: string[];
 }) {
   const isDark = variant === "dark";
+  const { openBooking } = useBooking();
   const renderedPrice = price.isNumeric ? `€${price.display}` : price.display;
 
   return (
@@ -243,7 +244,9 @@ function PricingCard({
         </div>
 
         <button
-          onClick={() => triggerSurvey(FORMBRICKS_ACTIONS.BOOK_A_CALL)}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => openBooking()}
           className={
             ctaVariant === "light"
               ? "self-stretch px-4 py-[10px] relative bg-brand-surface-raised shadow-[0px_2px_4px_rgba(55,50,47,0.12)] overflow-hidden rounded-[99px] flex justify-center items-center cursor-pointer hover:opacity-90 transition-opacity"

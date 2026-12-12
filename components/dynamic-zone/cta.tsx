@@ -1,11 +1,10 @@
 "use client";
 
-import { LocaleLink } from '@/components/locale-link';
 import { ANCHORS } from "@/lib/constants";
 import { Button } from '@/components/ui/button';
 import type { CTABlock } from '@/types';
 import { cn } from '@/lib/utils';
-import { triggerSurvey, FORMBRICKS_ACTIONS } from '@/lib/formbricks';
+import { CtaLink } from '@/features/booking';
 
 const buttonVariantMap: Record<string, 'default' | 'outline' | 'ghost' | 'destructive' | 'secondary' | 'link'> = {
   default: 'default', outline: 'outline', ghost: 'ghost',
@@ -43,27 +42,24 @@ export function CTA({ heading, sub_heading, CTAs: ctas }: Readonly<CTABlock>) {
 
           {ctas && ctas.length > 0 && (
             <div className="flex flex-wrap justify-center gap-4 pt-4">
-              {ctas.map((cta, index) => {
-                const isContactCTA = !cta.URL || cta.URL === `#${ANCHORS.CONTACT}` || cta.URL === '#contact';
-                return (
-                  <Button
-                    key={`${cta.URL}-${index}`}
-                    variant={cta.variant ? buttonVariantMap[cta.variant] ?? 'default' : 'default'}
-                    size="lg"
-                    className={cn('transition-all duration-200 cursor-pointer')}
-                    onClick={isContactCTA ? () => triggerSurvey(FORMBRICKS_ACTIONS.BOOK_A_CALL) : undefined}
-                    asChild={!isContactCTA}
+              {ctas.map((cta, index) => (
+                <Button
+                  key={`${cta.URL}-${index}`}
+                  variant={cta.variant ? buttonVariantMap[cta.variant] ?? 'default' : 'default'}
+                  size="lg"
+                  className={cn('transition-all duration-200 cursor-pointer')}
+                  asChild
+                >
+                  {/* A button without a link is a contact button: it opens the booking dialog. */}
+                  <CtaLink
+                    href={cta.URL || `#${ANCHORS.CONTACT}`}
+                    target={cta.target || '_self'}
+                    rel={cta.target === '_blank' ? 'noopener noreferrer' : undefined}
                   >
-                    {isContactCTA ? (
-                      <span>{cta.text}</span>
-                    ) : (
-                      <LocaleLink href={cta.URL!} target={cta.target || '_self'} rel={cta.target === '_blank' ? 'noopener noreferrer' : undefined}>
-                        {cta.text}
-                      </LocaleLink>
-                    )}
-                  </Button>
-                );
-              })}
+                    {cta.text}
+                  </CtaLink>
+                </Button>
+              ))}
             </div>
           )}
         </div>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { LocaleLink } from "@/components/locale-link";
+import { CtaLink } from "@/features/booking";
 import { Spotlight } from "@/components/aceternity/spotlight";
 import { getStrapiMediaUrl } from "@/lib/media.strapi";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
@@ -134,24 +134,24 @@ export function ProductHero({
                   className="text-white shadow-lg hover:brightness-110 transition-all"
                   style={{ backgroundColor: accentColor ?? DEFAULT_PRODUCT_ACCENT }}
                 >
-                  <LocaleLink
+                  <CtaLink
                     href={primary_cta.URL}
                     target={primary_cta.target ?? "_self"}
                     rel={primary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
                     {primary_cta.text ?? "Get started"}
-                  </LocaleLink>
+                  </CtaLink>
                 </Button>
               )}
               {secondary_cta?.URL && (
                 <Button asChild size="lg" variant="outline" className="border-brand-border">
-                  <LocaleLink
+                  <CtaLink
                     href={secondary_cta.URL}
                     target={secondary_cta.target ?? "_self"}
                     rel={secondary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
                     {secondary_cta.text ?? "Watch demo"}
-                  </LocaleLink>
+                  </CtaLink>
                 </Button>
               )}
             </div>

@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { LocaleLink } from "@/components/locale-link";
+import { CtaLink } from "@/features/booking";
 import { BackgroundBeams } from "@/components/aceternity/background-beams";
 import { Spotlight } from "@/components/aceternity/spotlight";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
@@ -65,13 +65,13 @@ export function ProductCtaFinal({
                   className="text-white shadow-2xl hover:brightness-110 transition-all"
                   style={{ backgroundColor: accentColor ?? DEFAULT_PRODUCT_ACCENT }}
                 >
-                  <LocaleLink
+                  <CtaLink
                     href={primary_cta.URL}
                     target={primary_cta.target ?? "_self"}
                     rel={primary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
                     {primary_cta.text ?? "Book a call"}
-                  </LocaleLink>
+                  </CtaLink>
                 </Button>
               )}
               {secondary_cta?.URL && (
@@ -81,13 +81,13 @@ export function ProductCtaFinal({
                   variant="outline"
                   className="bg-white/5 backdrop-blur border-white/20 text-white hover:bg-white/10 hover:text-white"
                 >
-                  <LocaleLink
+                  <CtaLink
                     href={secondary_cta.URL}
                     target={secondary_cta.target ?? "_self"}
                     rel={secondary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
                     {secondary_cta.text ?? "Learn more"}
-                  </LocaleLink>
+                  </CtaLink>
                 </Button>
               )}
             </div>

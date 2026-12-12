@@ -13,25 +13,41 @@ declare global {
  * Named actions — must match exactly what's configured in Formbricks dashboard
  * Settings → Website & App Connection → Actions (Code type)
  *
- * book-a-call    → triggers "Book a Call" survey    (CTA section button)
  * custom-project → triggers "Custom Project" survey (Custom Budget section button)
  */
 export const FORMBRICKS_ACTIONS = {
-  BOOK_A_CALL: "book-a-call",
   CUSTOM_PROJECT: "custom-project",
 } as const;
 
+/** How long a click waits for the SDK to finish loading before giving up. */
+const READY_TIMEOUT_MS = 3000;
+const READY_POLL_MS = 200;
+
+function waitUntilReady(): Promise<boolean> {
+  return new Promise((resolve) => {
+    const startedAt = Date.now();
+    const check = () => {
+      if (window.__formbricksReady) return resolve(true);
+      if (Date.now() - startedAt >= READY_TIMEOUT_MS) return resolve(false);
+      window.setTimeout(check, READY_POLL_MS);
+    };
+    check();
+  });
+}
+
 /**
  * Trigger a Formbricks survey by action name.
- * Retries once after 1s if the SDK isn't ready yet.
+ * Resolves to false when Formbricks is not configured, did not load in time
+ * (ad blocker, network) or rejected the action, so callers can offer another
+ * way to reach us instead of a button that does nothing.
  */
-export function triggerSurvey(action: string) {
-  if (!envClient.NEXT_PUBLIC_FORMBRICKS_ENV_ID || typeof window === "undefined") return;
-  if (!window.__formbricksReady) {
-    setTimeout(() => triggerSurvey(action), 1000);
-    return;
-  }
+export async function triggerSurvey(action: string): Promise<boolean> {
+  if (!envClient.NEXT_PUBLIC_FORMBRICKS_ENV_ID || typeof window === "undefined") return false;
+  if (!(await waitUntilReady())) return false;
   try {
-    formbricks.track(action);
-  } catch {/* silent */}
+    await formbricks.track(action);
+    return true;
+  } catch {
+    return false;
+  }
 }
