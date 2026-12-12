@@ -103,7 +103,7 @@ export default async function LocaleLayout({ children, params }: Readonly<Locale
           <AppProvider>
             <HydrateClient>
               <ErrorBoundary fallback={<ErrorView message="Failed to load layout" />}>
-                <LayoutContent globalData={globalData}>
+                <LayoutContent globalData={globalData} locale={locale}>
                   {children}
                 </LayoutContent>
               </ErrorBoundary>

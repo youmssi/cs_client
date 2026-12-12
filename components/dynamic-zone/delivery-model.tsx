@@ -1,7 +1,13 @@
 import {
+  BadgeCheck,
+  Clock,
   Cloud,
-  Server,
+  HandCoins,
   Layers,
+  MapPin,
+  Server,
+  UserCheck,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react';
 import type { DeliveryModelBlock } from '@/types';
@@ -11,6 +17,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
   cloud: Cloud,
   server: Server,
   layers: Layers,
+  wallet: Wallet,
+  'badge-check': BadgeCheck,
+  'map-pin': MapPin,
+  'hand-coins': HandCoins,
+  'user-check': UserCheck,
+  clock: Clock,
 };
 
 export function DeliveryModel({ header_section, modes }: Readonly<DeliveryModelBlock>) {
@@ -21,8 +33,6 @@ export function DeliveryModel({ header_section, modes }: Readonly<DeliveryModelB
       <div className="flex-1 px-4 md:px-12 lg:px-24 py-16 md:py-20 flex flex-col items-center gap-10 md:gap-14">
         <SectionHeader
           header={header_section}
-          defaultHeading="Flexible deployment. No compromises."
-          defaultSubHeading="Every platform ships in the model that matches your infrastructure and compliance requirements."
         />
 
         <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-px bg-brand-border">

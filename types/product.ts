@@ -10,8 +10,6 @@ export type ProductCategory =
   | 'operations'
   | 'other';
 
-export type PricingCurrency = 'EUR' | 'USD' | 'XAF' | 'XOF';
-
 export interface ProductPage {
   id: number;
   name: string;
@@ -32,7 +30,6 @@ export interface ProductPage {
   demo_video_url: string | null;
   external_url: string | null;
   repository_url: string | null;
-  pricing_currency: PricingCurrency;
   compliance_tags: string[] | null;
   featured_in_catalog: boolean;
   sort_order: number;

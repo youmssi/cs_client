@@ -4,33 +4,29 @@ import { useMemo, useState } from "react";
 import type { JSX } from "react";
 
 import type { PricingBlock, PricingPlan } from "@/types";
-import { ANCHORS } from "@/lib/constants";
+import { ANCHORS, DEFAULT_LOCALE } from "@/lib/constants";
 import { SectionHeader } from "@/components/global/section-header";
 import { Button } from "@/components/ui/button";
 import { useBooking } from "@/features/booking";
+import { getUiMessages } from "@/lib/messages";
+import { formatPrice } from "@/lib/utils";
 
-interface NormalizedPrice {
-  display: string;
-  isNumeric: boolean;
+/**
+ * A plan price as shown on its card. Numbers ("1500", "1500.00", 1500) are
+ * formatted in the reference currency for the locale; anything else
+ * ("Custom", "Sur devis") is shown as written.
+ */
+interface DisplayedPrice {
+  text: string;
+  /** False for a written price such as "Custom", which takes no unit. */
+  isAmount: boolean;
 }
 
-function normalizePrice(value: number | string | null | undefined): NormalizedPrice {
-  if (value === null || value === undefined || value === "") {
-    return { display: "—", isNumeric: false };
-  }
-  if (typeof value === "number") {
-    return { display: value.toString(), isNumeric: true };
-  }
-  const trimmed = value.trim();
-  const parsed = parseFloat(trimmed);
-  // parseFloat returns NaN for non-numeric leading strings ("Custom"),
-  // and a finite number for purely numeric strings ("1290" or "1290.50").
-  // We require the entire string to be numeric for `isNumeric: true`
-  // so values like "Custom" or "1290 + tax" render verbatim.
-  if (Number.isFinite(parsed) && String(parsed) === trimmed) {
-    return { display: parsed.toString(), isNumeric: true };
-  }
-  return { display: trimmed, isNumeric: false };
+function displayPrice(value: number | string | null | undefined, locale: string): DisplayedPrice {
+  const text = value === null || value === undefined ? "" : String(value).trim();
+  if (text === "") return { text: "—", isAmount: false };
+  const amount = Number(text);
+  return Number.isFinite(amount) ? { text: formatPrice(amount, locale), isAmount: true } : { text, isAmount: false };
 }
 
 function normalizeFeatures(features?: string | string[] | null): string[] {
@@ -50,7 +46,10 @@ export function Pricing({
   price_unit_monthly,
   price_unit_yearly,
   plans,
-}: Readonly<PricingBlock>): JSX.Element {
+  locale,
+}: Readonly<PricingBlock & { locale?: string }>): JSX.Element {
+  const messages = getUiMessages(locale).pricing;
+  const priceLocale = locale ?? DEFAULT_LOCALE;
   const [billingPeriod, setBillingPeriod] =
     useState<"monthly" | "annually">("monthly");
     
@@ -59,28 +58,20 @@ export function Pricing({
     return Array.isArray(plans) ? plans : [];
   }, [plans]);
 
-  const defaultHeading = "Choose the perfect plan for your business";
-  const defaultSubHeading =
-    "Scale your operations with flexible pricing that grows with your team.\nStart free, upgrade when you're ready.";
+  const monthlyLabel = frequency_toggle_label_monthly ?? messages.monthlyToggle;
+  const yearlyLabel = frequency_toggle_label_yearly ?? messages.yearlyToggle;
 
-  const monthlyLabel = frequency_toggle_label_monthly ?? "Part-time";
-  const yearlyLabel = frequency_toggle_label_yearly ?? "Full-time";
-
-  // Per-card price suffix — set in the CMS. The fallback preserves the existing
-  // talent-home behaviour without requiring any admin change. Product pages
-  // set these fields to empty string to hide the suffix row.
-  const monthlyUnitLabel = price_unit_monthly ?? "per part-time (80h)";
-  const yearlyUnitLabel = price_unit_yearly ?? "per full-time (160h)";
+  // Per-card price suffix, set in the CMS. Unset falls back to the talent-plan
+  // units; product pages set an empty value to hide the row.
+  const monthlyUnitLabel = (price_unit_monthly ?? messages.monthlyUnit).trim();
+  const yearlyUnitLabel = (price_unit_yearly ?? messages.yearlyUnit).trim();
 
   return (
     <section id={ANCHORS.PRICING} className="w-full flex flex-col justify-center items-center gap-2">
       <div className="self-stretch px-6 md:px-24 py-12 md:py-16 border-b border-brand-ink/12 flex justify-center items-center gap-6">
         <SectionHeader
           header={header_section ?? null}
-          defaultBadgeText="Plans & Pricing"
           defaultBadgeVariant="pricing"
-          defaultHeading={defaultHeading}
-          defaultSubHeading={defaultSubHeading}
         />
       </div>
 
@@ -150,6 +141,10 @@ export function Pricing({
             {effectivePlans.map((plan, index) => {
               const isDark = (plan.card_theme ?? "light") === "dark";
               const isPrimary = isDark || index === 1;
+              const price = displayPrice(
+                billingPeriod === "monthly" ? plan.monthly_price : plan.annual_price,
+                priceLocale,
+              );
 
               return (
                 <PricingCard
@@ -157,13 +152,9 @@ export function Pricing({
                   variant={isPrimary ? "dark" : "light"}
                   title={plan.name ?? ""}
                   description={plan.description ?? ""}
-                  price={normalizePrice(
-                    billingPeriod === "monthly"
-                      ? plan.monthly_price
-                      : plan.annual_price,
-                  )}
-                  unitLabel={billingPeriod === "monthly" ? monthlyUnitLabel : yearlyUnitLabel}
-                  ctaText={isPrimary ? "Book a call" : "Get started"}
+                  price={price.text}
+                  unitLabel={price.isAmount ? (billingPeriod === "monthly" ? monthlyUnitLabel : yearlyUnitLabel) : ""}
+                  ctaText={isPrimary ? messages.primaryCta : messages.secondaryCta}
                   ctaVariant={isPrimary ? "light" : "dark"}
                   features={normalizeFeatures(plan.features)}
                 />
@@ -200,7 +191,7 @@ function PricingCard({
   variant: "light" | "dark";
   title: string;
   description: string;
-  price: NormalizedPrice;
+  price: string;
   /** Per-card billing suffix (e.g. "per part-time (80h)" or "/mois"). Empty hides the row. */
   unitLabel: string;
   ctaText: string;
@@ -209,7 +200,6 @@ function PricingCard({
 }) {
   const isDark = variant === "dark";
   const { openBooking } = useBooking();
-  const renderedPrice = price.isNumeric ? `€${price.display}` : price.display;
 
   return (
     <div
@@ -232,8 +222,8 @@ function PricingCard({
         <div className="self-stretch flex flex-col justify-start items-start gap-2">
           <div className="flex flex-col justify-start items-start gap-1">
             <div className={isDark ? "relative h-[60px] flex items-center text-brand-surface-hover text-5xl font-medium leading-[60px] font-serif" : "relative h-[60px] flex items-center text-brand-ink text-5xl font-medium leading-[60px] font-serif"}>
-              <span className="invisible">{renderedPrice}</span>
-              <span className="absolute inset-0 flex items-center">{renderedPrice}</span>
+              <span className="invisible">{price}</span>
+              <span className="absolute inset-0 flex items-center">{price}</span>
             </div>
             {unitLabel && (
               <div className={isDark ? "text-[#D2C6BF] text-sm font-medium font-sans" : "text-[#847971] text-sm font-medium font-sans"}>

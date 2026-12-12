@@ -14,10 +14,14 @@ import { getMediaUrl } from "@/lib/media";
 import { cn, parseBullets } from "@/lib/utils";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
 import type { FeatureDeepDiveBlock, FeatureDeepDiveItem } from "@/types";
+import { getUiMessages, type UiMessages } from "@/lib/messages";
 
 interface FeatureDeepDiveProps extends FeatureDeepDiveBlock {
   accentColor?: string | null;
+  locale?: string;
 }
+
+type FeatureMessages = UiMessages["feature"];
 
 /**
  * Returns md+ col-span pattern for a 6-column bento grid based on item count.
@@ -51,7 +55,9 @@ export function FeatureDeepDive({
   header_section,
   features,
   accentColor,
+  locale,
 }: Readonly<FeatureDeepDiveProps>) {
+  const messages = getUiMessages(locale).feature;
   const accent = accentColor ?? DEFAULT_PRODUCT_ACCENT;
 
   // Cards stay text-only and show every feature.
@@ -117,8 +123,6 @@ export function FeatureDeepDive({
         <div className="flex flex-col items-center mb-12 md:mb-16">
           <SectionHeader
             header={header_section}
-            defaultHeading="Every feature, in depth"
-            defaultSubHeading="Pick a card to read the detail — click any card with a preview to view the screenshot."
           />
         </div>
 
@@ -135,6 +139,7 @@ export function FeatureDeepDive({
                 accent={accent}
                 hasImage={hasImage}
                 onClick={() => openAt(feature)}
+                messages={messages}
                 className={spanClass}
               />
             );
@@ -150,6 +155,7 @@ export function FeatureDeepDive({
         onPrev={goPrev}
         onNext={goNext}
         onSelect={setModalIdx}
+        messages={messages}
       />
     </section>
   );
@@ -166,6 +172,7 @@ interface BentoCardProps {
   hasImage: boolean;
   onClick: () => void;
   className?: string;
+  messages: FeatureMessages;
 }
 
 function BentoCard({
@@ -175,6 +182,7 @@ function BentoCard({
   hasImage,
   onClick,
   className,
+  messages,
 }: Readonly<BentoCardProps>) {
   const bullets = parseBullets(feature.bullets);
 
@@ -190,7 +198,7 @@ function BentoCard({
         ? {
             type: "button" as const,
             onClick,
-            "aria-label": `Voir l'écran : ${feature.title ?? `feature ${indexLabel}`}`,
+            "aria-label": `${messages.viewScreen} : ${feature.title ?? indexLabel}`,
           }
         : {})}
       initial={{ opacity: 0, y: 24 }}
@@ -305,6 +313,7 @@ interface LightboxProps {
   onPrev: () => void;
   onNext: () => void;
   onSelect: (idx: number) => void;
+  messages: FeatureMessages;
 }
 
 function Lightbox({
@@ -315,6 +324,7 @@ function Lightbox({
   onPrev,
   onNext,
   onSelect,
+  messages,
 }: Readonly<LightboxProps>) {
   const current = index !== null ? items[index] : null;
   const imageUrl = current?.image
@@ -336,7 +346,7 @@ function Lightbox({
         }}
       >
         <DialogTitle className="sr-only">
-          {current?.title ?? "Feature screenshot"}
+          {current?.title ?? messages.screenshot}
         </DialogTitle>
 
         <div className="flex flex-col">
@@ -367,7 +377,7 @@ function Lightbox({
                 >
                   <Image
                     src={imageUrl}
-                    alt={current?.title ?? "Feature screenshot"}
+                    alt={current?.title ?? messages.screenshot}
                     fill
                     sizes="(min-width: 1024px) 1100px, 95vw"
                     className="object-contain"
@@ -381,8 +391,8 @@ function Lightbox({
             {/* Prev / Next chevrons — only shown when there's more than 1 image */}
             {hasMultiple && (
               <>
-                <NavButton side="left" onClick={onPrev} accent={accent} label="Précédent" />
-                <NavButton side="right" onClick={onNext} accent={accent} label="Suivant" />
+                <NavButton side="left" onClick={onPrev} accent={accent} label={messages.previous} />
+                <NavButton side="right" onClick={onNext} accent={accent} label={messages.next} />
               </>
             )}
           </div>
@@ -405,7 +415,7 @@ function Lightbox({
                         key={item.id ?? dotIdx}
                         type="button"
                         onClick={() => onSelect(dotIdx)}
-                        aria-label={`Aller à l'écran ${dotIdx + 1}`}
+                        aria-label={`${messages.goToScreen} ${dotIdx + 1}`}
                         aria-current={active ? "true" : undefined}
                         className={cn(
                           "h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface",

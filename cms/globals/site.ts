@@ -54,7 +54,7 @@ export const Site: GlobalConfig = {
                         {
                           name: 'platform',
                           type: 'select',
-                          options: ['linkedin', 'x', 'github', 'discord'],
+                          options: ['linkedin', 'facebook', 'x', 'github', 'discord'],
                           required: true,
                         },
                         { name: 'url', type: 'text', label: 'URL', required: true },

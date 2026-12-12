@@ -29,8 +29,6 @@ export function TechStack({ header_section, groups, accentColor }: Readonly<Tech
         <div className="flex flex-col items-center mb-10 md:mb-14">
           <SectionHeader
             header={header_section}
-            defaultHeading="Built on a stack you can trust"
-            defaultSubHeading="Modern, production-grade technology — built and maintained from Africa."
           />
         </div>
 

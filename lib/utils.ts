@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { PRICE_CURRENCY } from "@/lib/constants"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -23,10 +24,11 @@ export function parseBullets(text?: string | null): string[] {
   return text.split("\n").map((b) => b.trim()).filter(Boolean)
 }
 
-/** Human-readable label for a ProductPage `release_status` enum value. */
-export const PRODUCT_STATUS_LABEL: Record<string, string> = {
-  alpha: "Alpha",
-  beta: "Beta",
-  ga: "Production",
-  "coming-soon": "Coming soon",
+/** A whole-unit price in the reference currency, written the way the locale writes it ("$1,500", "1 500 $US"). */
+export function formatPrice(amount: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: PRICE_CURRENCY,
+    maximumFractionDigits: 0,
+  }).format(amount)
 }

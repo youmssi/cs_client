@@ -6,7 +6,7 @@ import { DynamicZoneManager } from '@/components/dynamic-zone/manager';
 import { HydrateClient, getCaller } from '@/trpc/server';
 import { ErrorBoundary } from 'react-error-boundary';
 import { generateMetadataObject } from '@/lib/metadata';
-import { DEFAULT_PRODUCT_ACCENT, LOCALES, getLocalizedMetadata } from '@/lib/constants';
+import { DEFAULT_PRODUCT_ACCENT, LOCALES, getLocalizedMetadata, PRICE_CURRENCY } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getMediaUrl } from '@/lib/media';
 import type { ProductPage } from '@/types';
@@ -84,13 +84,11 @@ export default async function ProductPageRoute({ params }: Readonly<ProductPageR
       name: 'MRVIN100',
       url: siteUrl,
     },
-    offers: page.demo_url
-      ? {
-          '@type': 'Offer',
-          url: page.demo_url,
-          priceCurrency: page.pricing_currency ?? 'EUR',
-        }
-      : undefined,
+    offers: {
+      '@type': 'Offer',
+      url: canonical,
+      priceCurrency: PRICE_CURRENCY,
+    },
   };
 
   return (
