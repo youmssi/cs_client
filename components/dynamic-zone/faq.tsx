@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { ANCHORS } from "@/lib/constants";
 import type { FAQBlock } from '@/types';
+import { JsonLd } from '@/components/seo/json-ld';
 
 export function FAQ({ heading, sub_heading, faqs }: Readonly<FAQBlock>) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -19,10 +20,7 @@ export function FAQ({ heading, sub_heading, faqs }: Readonly<FAQBlock>) {
 
   return (
     <section id={ANCHORS.FAQ} className="w-full flex justify-center items-start border-b border-brand-ink/12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <div className="flex-1 px-4 md:px-12 lg:px-24 py-16 md:py-20 flex flex-col items-center gap-10 md:gap-14">
         {/* Header */}
         <div className="w-full max-w-[640px] flex flex-col items-center gap-3 text-center">
