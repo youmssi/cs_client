@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif } from 'next/font/google';
 import { headers } from 'next/headers';
 import './globals.css';
 import { DEFAULT_LOCALE } from '@/lib/constants';
+import { SITE_URL } from '@/lib/site-url';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -20,7 +21,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de'),
+  metadataBase: new URL(SITE_URL),
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },

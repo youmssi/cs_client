@@ -5,16 +5,25 @@ import { ANCHORS } from '@/lib/constants';
 import { SectionHeader } from '@/components/global/section-header';
 import { getMediaUrl } from '@/lib/media';
 import { JsonLd } from '@/components/seo/json-ld';
+import { LocaleLink } from '@/components/locale-link';
+import { getUiMessages, type UiMessages } from '@/lib/messages';
+import { SITE_URL } from '@/lib/site-url';
 
-function DeliveryBadges({ is_saas, is_on_premise, is_hybrid }: {
+interface DeliveryBadgesProps {
   is_saas: boolean;
   is_on_premise: boolean;
   is_hybrid: boolean;
-}) {
+  labels: UiMessages['catalog']['deployment'];
+}
+
+const ctaClass =
+  'flex items-center gap-1 text-brand-ink text-sm font-medium hover:text-brand-dark transition-colors duration-150';
+
+function DeliveryBadges({ is_saas, is_on_premise, is_hybrid, labels }: DeliveryBadgesProps) {
   const active = [
-    is_saas && 'SaaS',
-    is_on_premise && 'On-Premise',
-    is_hybrid && 'Hybrid',
+    is_saas && labels.saas,
+    is_on_premise && labels.onPremise,
+    is_hybrid && labels.hybrid,
   ].filter(Boolean) as string[];
 
   if (active.length === 0) return null;
@@ -33,8 +42,19 @@ function DeliveryBadges({ is_saas, is_on_premise, is_hybrid }: {
   );
 }
 
-export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) {
+/** Catalog entries point to a product page on this site (`/apps/…`) or to an external site. */
+function isInternal(url: string): boolean {
+  return url.startsWith('/') && !url.startsWith('//');
+}
+
+export function AppCatalog({ header_section, apps, locale }: Readonly<AppCatalogBlock & { locale?: string }>) {
   if (!apps || apps.length === 0) return null;
+
+  const messages = getUiMessages(locale).catalog;
+  const absoluteUrl = (url?: string | null) => {
+    if (!url) return undefined;
+    return isInternal(url) ? `${SITE_URL}/${locale}${url}` : url;
+  };
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -44,7 +64,7 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
       position: index + 1,
       name: app.name,
       description: app.tagline,
-      url: app.external_url ?? undefined,
+      url: absoluteUrl(app.external_url),
     })),
   };
 
@@ -57,8 +77,6 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
       <div className="flex-1 px-4 md:px-12 lg:px-24 py-16 md:py-20 flex flex-col items-center gap-10 md:gap-14">
         <SectionHeader
           header={header_section}
-          defaultHeading="Software systems built for enterprise operations"
-          defaultSubHeading="Independently engineered platforms — each designed to address a specific institutional need at scale."
         />
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-border">
@@ -89,7 +107,7 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
 
                 {/* Category */}
                 <span className="text-brand-ink/50 text-xs font-medium uppercase tracking-widest">
-                  {app.category}
+                  {(app.category && messages.categories[app.category]) ?? app.category}
                 </span>
 
                 {/* Name + Tagline */}
@@ -108,17 +126,20 @@ export function AppCatalog({ header_section, apps }: Readonly<AppCatalogBlock>) 
                     is_saas={app.is_saas}
                     is_on_premise={app.is_on_premise}
                     is_hybrid={app.is_hybrid}
+                    labels={messages.deployment}
                   />
 
                   {/* CTA */}
-                  {app.external_url && (
-                    <a
-                      href={app.external_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-brand-ink text-sm font-medium hover:text-brand-dark transition-colors duration-150"
-                    >
-                      Explore Platform
+                  {!app.external_url ? (
+                    <span className="text-brand-ink/50 text-sm font-medium">{messages.comingSoon}</span>
+                  ) : isInternal(app.external_url) ? (
+                    <LocaleLink href={app.external_url} className={ctaClass}>
+                      {messages.explore}
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </LocaleLink>
+                  ) : (
+                    <a href={app.external_url} target="_blank" rel="noopener noreferrer" className={ctaClass}>
+                      {messages.explore}
                       <ChevronRight className="w-3.5 h-3.5" />
                     </a>
                   )}

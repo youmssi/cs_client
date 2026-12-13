@@ -9,9 +9,10 @@ import type { Global } from '@/types';
 interface LayoutContentProps {
   children: React.ReactNode;
   globalData: Global;
+  locale: string;
 }
 
-export function LayoutContent({ children, globalData }: Readonly<LayoutContentProps>) {
+export function LayoutContent({ children, globalData, locale }: Readonly<LayoutContentProps>) {
   const { navbar, footer } = globalData;
 
   if (!navbar || !footer) {
@@ -34,7 +35,7 @@ export function LayoutContent({ children, globalData }: Readonly<LayoutContentPr
             </div>
           </div>
           <div className="relative z-0 w-full">
-            <Footer footer={footer} />
+            <Footer footer={footer} locale={locale} />
           </div>
         </div>
       </div>

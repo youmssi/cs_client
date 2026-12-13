@@ -7,7 +7,8 @@ import { CtaLink } from "@/features/booking";
 import { Spotlight } from "@/components/aceternity/spotlight";
 import { getMediaUrl } from "@/lib/media";
 import { DEFAULT_PRODUCT_ACCENT } from "@/lib/constants";
-import { cn, PRODUCT_STATUS_LABEL } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { getUiMessages } from "@/lib/messages";
 import type { ProductHeroBlock } from "@/types";
 
 interface ProductHeroProps extends ProductHeroBlock {
@@ -17,6 +18,7 @@ interface ProductHeroProps extends ProductHeroBlock {
   version?: string | null;
   accentColor?: string | null;
   complianceTags?: string[] | null;
+  locale?: string;
 }
 
 const TRUSTED_EMBED_HOSTS = new Set([
@@ -55,7 +57,9 @@ export function ProductHero({
   version,
   accentColor,
   complianceTags,
+  locale,
 }: Readonly<ProductHeroProps>) {
+  const statusLabels = getUiMessages(locale).product.status;
   const logoUrl = productLogo ? getMediaUrl(productLogo) : null;
   const previewUrl = preview_image ? getMediaUrl(preview_image) : null;
   const showStatus = show_status_pill !== false && status;
@@ -83,7 +87,7 @@ export function ProductHero({
         >
           {logoUrl && (
             <div className="h-14 w-14 md:h-16 md:w-16 relative">
-              <Image src={logoUrl} alt={productName ?? "Product logo"} fill sizes="64px" className="object-contain" />
+              <Image src={logoUrl} alt={productName ?? ""} fill sizes="64px" className="object-contain" />
             </div>
           )}
 
@@ -98,7 +102,7 @@ export function ProductHero({
                     backgroundColor: `color-mix(in oklch, ${accentColor ?? DEFAULT_PRODUCT_ACCENT} 10%, transparent)`,
                   }}
                 >
-                  {PRODUCT_STATUS_LABEL[status as string] ?? status}
+                  {statusLabels[status as string] ?? status}
                 </span>
               )}
               {version && (
@@ -127,7 +131,7 @@ export function ProductHero({
 
           {(primary_cta || secondary_cta) && (
             <div className="flex flex-col sm:flex-row gap-3 mt-2">
-              {primary_cta?.URL && (
+              {primary_cta?.URL && primary_cta.text && (
                 <Button
                   asChild
                   size="lg"
@@ -139,18 +143,18 @@ export function ProductHero({
                     target={primary_cta.target ?? "_self"}
                     rel={primary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {primary_cta.text ?? "Get started"}
+                    {primary_cta.text}
                   </CtaLink>
                 </Button>
               )}
-              {secondary_cta?.URL && (
+              {secondary_cta?.URL && secondary_cta.text && (
                 <Button asChild size="lg" variant="outline" className="border-brand-border">
                   <CtaLink
                     href={secondary_cta.URL}
                     target={secondary_cta.target ?? "_self"}
                     rel={secondary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {secondary_cta.text ?? "Watch demo"}
+                    {secondary_cta.text}
                   </CtaLink>
                 </Button>
               )}
@@ -186,7 +190,7 @@ export function ProductHero({
                 <div className="relative aspect-video bg-black">
                   <iframe
                     src={preview_video_url}
-                    title={`${productName ?? "Product"} preview`}
+                    title={productName ?? ""}
                     allow="autoplay; encrypted-media; picture-in-picture"
                     allowFullScreen
                     loading="lazy"
@@ -199,7 +203,7 @@ export function ProductHero({
                 <div className="relative aspect-video">
                   <Image
                     src={previewUrl}
-                    alt={`${productName ?? "Product"} preview`}
+                    alt={productName ?? ""}
                     fill
                     sizes="(min-width: 1024px) 1024px, 100vw"
                     className="object-cover"

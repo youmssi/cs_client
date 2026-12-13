@@ -58,7 +58,7 @@ export function ProductCtaFinal({
           )}
           {(primary_cta || secondary_cta) && (
             <div className="flex flex-col sm:flex-row gap-3 mt-4">
-              {primary_cta?.URL && (
+              {primary_cta?.URL && primary_cta.text && (
                 <Button
                   asChild
                   size="lg"
@@ -70,11 +70,11 @@ export function ProductCtaFinal({
                     target={primary_cta.target ?? "_self"}
                     rel={primary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {primary_cta.text ?? "Book a call"}
+                    {primary_cta.text}
                   </CtaLink>
                 </Button>
               )}
-              {secondary_cta?.URL && (
+              {secondary_cta?.URL && secondary_cta.text && (
                 <Button
                   asChild
                   size="lg"
@@ -86,7 +86,7 @@ export function ProductCtaFinal({
                     target={secondary_cta.target ?? "_self"}
                     rel={secondary_cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {secondary_cta.text ?? "Learn more"}
+                    {secondary_cta.text}
                   </CtaLink>
                 </Button>
               )}

@@ -36,7 +36,7 @@ export function Hero({ heading, sub_heading, CTAs }: Readonly<HeroBlock>) {
           {/* CTA Buttons */}
           {CTAs && CTAs.length > 0 && (
             <div className="w-full max-w-[497px] lg:w-[497px] flex justify-center items-center gap-4 mt-6 sm:mt-8 md:mt-10 lg:mt-12 flex-wrap">
-              {CTAs.map((cta, index) => (
+              {CTAs.filter((cta) => cta.text).map((cta, index) => (
                 <Button
                   key={`${cta.URL}-${index}`}
                   variant={cta.variant ?? "default"}
@@ -48,7 +48,7 @@ export function Hero({ heading, sub_heading, CTAs }: Readonly<HeroBlock>) {
                     target={cta.target ?? "_self"}
                     rel={cta.target === "_blank" ? "noopener noreferrer" : undefined}
                   >
-                    {cta.text ?? "Get Started"}
+                    {cta.text}
                   </CtaLink>
                 </Button>
               ))}

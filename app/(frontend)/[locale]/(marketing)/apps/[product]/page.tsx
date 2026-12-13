@@ -6,10 +6,11 @@ import { DynamicZoneManager } from '@/components/dynamic-zone/manager';
 import { HydrateClient, getCaller } from '@/trpc/server';
 import { ErrorBoundary } from 'react-error-boundary';
 import { generateMetadataObject } from '@/lib/metadata';
-import { DEFAULT_PRODUCT_ACCENT, LOCALES, getLocalizedMetadata } from '@/lib/constants';
+import { DEFAULT_PRODUCT_ACCENT, LOCALES, getLocalizedMetadata, PRICE_CURRENCY } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getMediaUrl } from '@/lib/media';
 import type { ProductPage } from '@/types';
+import { SITE_URL } from '@/lib/site-url';
 
 interface ProductPageRouteProps {
   params: Promise<{ product: string; locale: string }>;
@@ -30,7 +31,6 @@ const CATEGORY_TO_SCHEMA: Record<string, string> = {
 
 export async function generateMetadata({ params }: ProductPageRouteProps): Promise<Metadata> {
   const { product, locale } = await params;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
   const fallback = getLocalizedMetadata(locale);
   try {
     const page = await getProductPage(product, locale);
@@ -41,7 +41,6 @@ export async function generateMetadata({ params }: ProductPageRouteProps): Promi
         locale,
         localizations: page?.localizations ?? [],
         slug: `apps/${product}`,
-        siteUrl,
       },
     );
   } catch {
@@ -64,9 +63,7 @@ export default async function ProductPageRoute({ params }: Readonly<ProductPageR
   if (!page) {
     notFound();
   }
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
-  const canonical = `${siteUrl}/${locale}/apps/${page.slug}`;
+  const canonical = `${SITE_URL}/${locale}/apps/${page.slug}`;
   const logoUrl = page.product_logo ? getMediaUrl(page.product_logo) : null;
 
   const jsonLd: Record<string, unknown> = {
@@ -82,15 +79,13 @@ export default async function ProductPageRoute({ params }: Readonly<ProductPageR
     creator: {
       '@type': 'Organization',
       name: 'MRVIN100',
-      url: siteUrl,
+      url: SITE_URL,
     },
-    offers: page.demo_url
-      ? {
-          '@type': 'Offer',
-          url: page.demo_url,
-          priceCurrency: page.pricing_currency ?? 'EUR',
-        }
-      : undefined,
+    offers: {
+      '@type': 'Offer',
+      url: canonical,
+      priceCurrency: PRICE_CURRENCY,
+    },
   };
 
   return (

@@ -1,23 +1,23 @@
 import type { MetadataRoute } from 'next';
-import { generatePageStaticParams } from '@/lib/static-params';
+import { listCmsPages } from '@/lib/static-params';
 import { getCaller } from '@/trpc/server';
 import { LOCALES, DEFAULT_LOCALE } from '@/lib/constants';
+import { SITE_URL } from '@/lib/site-url';
 
 // Regenerated at most every hour; the CMS reads behind it are also cleared
 // whenever content is saved in the admin (cache tag "cms").
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrvin100.de';
 
   // Home pages — one entry per locale + x-default
   const homeAlternates = {
-    ...Object.fromEntries(LOCALES.map((loc) => [loc, `${siteUrl}/${loc}`])),
-    'x-default': `${siteUrl}/${DEFAULT_LOCALE}`,
+    ...Object.fromEntries(LOCALES.map((loc) => [loc, `${SITE_URL}/${loc}`])),
+    'x-default': `${SITE_URL}/${DEFAULT_LOCALE}`,
   };
 
   const homeEntries: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
-    url: `${siteUrl}/${locale}`,
+    url: `${SITE_URL}/${locale}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 1.0,
@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // CMS pages
   const dynamicEntries: MetadataRoute.Sitemap = [];
   try {
-    const allPageParams = await generatePageStaticParams();
+    const allPageParams = await listCmsPages();
 
     // Group slugs by the locales that actually have them
     const bySlug = new Map<string, Set<string>>();
@@ -44,13 +44,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const xDefault = locales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : locales[0];
 
       const langAlternates = {
-        ...Object.fromEntries(locales.map((loc) => [loc, `${siteUrl}/${loc}/${slug}`])),
-        'x-default': `${siteUrl}/${xDefault}/${slug}`,
+        ...Object.fromEntries(locales.map((loc) => [loc, `${SITE_URL}/${loc}/${slug}`])),
+        'x-default': `${SITE_URL}/${xDefault}/${slug}`,
       };
 
       for (const locale of locales) {
         dynamicEntries.push({
-          url: `${siteUrl}/${locale}/${slug}`,
+          url: `${SITE_URL}/${locale}/${slug}`,
           lastModified: new Date(),
           changeFrequency: 'weekly' as const,
           priority: 0.8,
@@ -86,12 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const locales = [...localeSet];
       const xDefault = locales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : locales[0];
       const langAlternates = {
-        ...Object.fromEntries(locales.map((loc) => [loc, `${siteUrl}/${loc}/apps/${slug}`])),
-        'x-default': `${siteUrl}/${xDefault}/apps/${slug}`,
+        ...Object.fromEntries(locales.map((loc) => [loc, `${SITE_URL}/${loc}/apps/${slug}`])),
+        'x-default': `${SITE_URL}/${xDefault}/apps/${slug}`,
       };
       for (const locale of locales) {
         productEntries.push({
-          url: `${siteUrl}/${locale}/apps/${slug}`,
+          url: `${SITE_URL}/${locale}/apps/${slug}`,
           lastModified: new Date(),
           changeFrequency: 'weekly' as const,
           priority: 0.9,

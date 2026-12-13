@@ -65,12 +65,6 @@ export const ProductPages: CollectionConfig = {
             {
               type: 'row',
               fields: [
-                {
-                  name: 'pricing_currency',
-                  type: 'select',
-                  options: ['USD', 'EUR', 'XAF', 'XOF', 'GNF'],
-                  defaultValue: 'USD',
-                },
                 { name: 'featured_in_catalog', type: 'checkbox' },
                 { name: 'sort_order', type: 'number', defaultValue: 0 },
               ],
@@ -79,6 +73,7 @@ export const ProductPages: CollectionConfig = {
               name: 'compliance_tags',
               type: 'text',
               hasMany: true,
+              localized: true,
             },
           ],
         },

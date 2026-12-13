@@ -14,7 +14,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_SITE_URL: https://mrvin100.de
+      NEXT_PUBLIC_SITE_URL: https://www.mrvin100.de
       # Required public settings (see env.example); test values, not secrets.
       NEXT_PUBLIC_BOOKING_URL: https://cal.com/mrvin100/discovery
       NEXT_PUBLIC_CONTACT_EMAIL: contact@mrvin100.de

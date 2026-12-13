@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { LocaleLink } from '@/components/locale-link';
 import { telHref } from '@/features/booking';
+import { DEFAULT_METADATA } from '@/lib/constants';
+import { getUiMessages } from '@/lib/messages';
 import type { Footer as FooterType, Link as LinkType, SocialLink as SocialLinkType } from '@/types';
 
 /** "+237 658778110 (CM) · +224 614179276 (GN)" → one entry per number. */
@@ -10,9 +12,11 @@ function splitPhones(value: string): string[] {
 
 interface FooterProps {
   footer: FooterType;
+  locale: string;
 }
 
-export function Footer({ footer }: Readonly<FooterProps>) {
+export function Footer({ footer, locale }: Readonly<FooterProps>) {
+  const messages = getUiMessages(locale).footer;
 
   const renderSocialIcon = (link: SocialLinkType) => {
     if (link.platform === 'x') {
@@ -26,6 +30,13 @@ export function Footer({ footer }: Readonly<FooterProps>) {
       return (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" fill="currentColor" />
+        </svg>
+      );
+    }
+    if (link.platform === 'facebook') {
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" fill="currentColor" />
         </svg>
       );
     }
@@ -50,7 +61,7 @@ export function Footer({ footer }: Readonly<FooterProps>) {
           <div className="h-auto p-4 md:p-8 flex flex-col justify-start items-start gap-8">
             <div className="self-stretch flex justify-start items-center gap-3">
               <div className="text-center text-brand-dark text-xl font-semibold leading-4 font-sans">
-                {footer.logo?.company ?? 'Brand'}
+                {footer.logo?.company ?? DEFAULT_METADATA.SITE_NAME}
               </div>
             </div>
             {footer.description && (
@@ -112,7 +123,7 @@ export function Footer({ footer }: Readonly<FooterProps>) {
           <div className="self-stretch p-4 md:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {footer.internal_links && footer.internal_links.length > 0 && (
               <div>
-                <h3 className="self-stretch text-brand-dark/50 text-sm font-medium leading-5 font-sans">Quick Links</h3>
+                <h3 className="self-stretch text-brand-dark/50 text-sm font-medium leading-5 font-sans">{messages.links}</h3>
                 <ul className="space-y-2 mt-3">
                   {footer.internal_links.map((link: LinkType) => (
                     <li key={link.id}>
@@ -130,7 +141,7 @@ export function Footer({ footer }: Readonly<FooterProps>) {
             )}
             {footer.policy_links && footer.policy_links.length > 0 && (
               <div>
-                <h3 className="self-stretch text-brand-dark/50 text-sm font-medium leading-5 font-sans">Legal</h3>
+                <h3 className="self-stretch text-brand-dark/50 text-sm font-medium leading-5 font-sans">{messages.legal}</h3>
                 <ul className="space-y-2 mt-3">
                   {footer.policy_links.map((link: LinkType) => (
                     <li key={link.id}>

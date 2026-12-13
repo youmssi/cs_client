@@ -1,5 +1,5 @@
 "use client";
-import { ROUTES } from "@/lib/constants";
+import { DEFAULT_METADATA, ROUTES } from "@/lib/constants";
 import { getMediaUrl } from "@/lib/media";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/types";
@@ -11,7 +11,6 @@ import {
   useMotionValueEvent,
 } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
 import { LocaleLink } from "@/components/locale-link";
 
 import React, { useRef, useState } from "react";
@@ -231,7 +230,7 @@ export const NavbarLogo: React.FC<{ logo: Logo }> = ({ logo }) => {
       {!logo.image?.url ? (
         <Image
           src={getMediaUrl(logo.image?.url ?? undefined)}
-          alt={logo.company ?? "Company Logo"}
+          alt={logo.company ?? DEFAULT_METADATA.SITE_NAME}
           width={logo.image?.width ?? 100}
           height={logo.image?.height ?? 40}
         />

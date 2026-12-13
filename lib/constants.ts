@@ -32,6 +32,19 @@ export const DEFAULT_METADATA = {
   SITE_NAME: 'MRVIN100',
 };
 
+/** Legal identity of the publisher, as registered (company reference). */
+export const COMPANY = {
+  LEGAL_NAME: 'MRVIN100 SARLU',
+  RCCM: 'GN.TCC.2026.B.14483',
+  TAX_ID: '814824199',
+  ADDRESS: {
+    STREET: 'Kaporo Rails',
+    DISTRICT: 'Ratoma',
+    CITY: 'Conakry',
+    COUNTRY: 'GN',
+  },
+} as const;
+
 /**
  * Fallback title, description and keywords per locale, used when a page
  * has no SEO fields in the CMS. Titles carry no brand suffix: the locale
@@ -39,39 +52,39 @@ export const DEFAULT_METADATA = {
  */
 export const LOCALIZED_METADATA = {
   fr: {
-    TITLE: "L'ingénierie enterprise pour l'Afrique",
+    TITLE: "L'ingénierie d'entreprise pour l'Afrique",
     DESCRIPTION:
-      "Équipes d'ingénierie de classe mondiale alignées avec les réalités de votre entreprise africaine. Développeurs dédiés, SDM et garantie de remplacement en 72 h.",
+      "Équipes d'ingénierie de classe mondiale alignées avec les réalités de votre entreprise africaine. Développeurs dédiés, Success Delivery Manager (SDM) et garantie de remplacement en 72 h.",
     KEYWORDS: [
       'ingénierie logicielle Afrique',
       'développeurs dédiés',
       'équipe de développement Guinée',
-      'équipe de développement Cameroun',
+      'équipe de développement Afrique',
       'logiciels pour entreprises africaines',
     ],
     PAGES: {
       story: 'Notre histoire',
       apps: 'Nos solutions',
       privacy: 'Politique de confidentialité',
-      terms: 'Mentions légales et conditions',
+      terms: 'Conditions générales',
     },
   },
   en: {
     TITLE: 'Enterprise engineering for Africa',
     DESCRIPTION:
-      'World-class engineering teams aligned with African enterprise operations. Dedicated developers, a service delivery manager and a 72-hour replacement guarantee.',
+      'World-class engineering teams aligned with African enterprise operations. Dedicated developers, a Success Delivery Manager (SDM) and a 72-hour replacement guarantee.',
     KEYWORDS: [
       'software engineering Africa',
       'dedicated developers',
       'development team Guinea',
-      'development team Cameroon',
+      'development team Africa',
       'enterprise software Africa',
     ],
     PAGES: {
       story: 'Our story',
       apps: 'Our solutions',
       privacy: 'Privacy policy',
-      terms: 'Legal notice and terms',
+      terms: 'Terms of service',
     },
   },
 } as const satisfies Record<
@@ -86,6 +99,9 @@ export const LOCALIZED_METADATA = {
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = typeof LOCALES[number];
 export const DEFAULT_LOCALE = LOCALES[0];
+
+/** Reference currency of every price list (company decision D5). */
+export const PRICE_CURRENCY = 'USD';
 
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);

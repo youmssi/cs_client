@@ -2,7 +2,6 @@
 
 import ReactMarkdown, { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import Link from 'next/link';
 import { LocaleLink } from '@/components/locale-link';
 import Image from 'next/image';
 
@@ -139,7 +138,7 @@ const markdownComponents: Components = {
     <span className="block my-12 rounded-xl overflow-hidden shadow-lg border border-muted-foreground/10">
       <Image
         src={typeof src === 'string' ? src : ''}
-        alt={alt ?? "Story image"}
+        alt={alt ?? ""}
         width={800}
         height={400}
         className="w-full h-auto object-cover"

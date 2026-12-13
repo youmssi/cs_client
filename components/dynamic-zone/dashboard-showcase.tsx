@@ -90,7 +90,7 @@ export function DashboardShowcase({
                 <div className="relative w-full h-full overflow-hidden">
                   <Image
                     src={imageSrc}
-                    alt={currentFeature?.title ?? "Dashboard"}
+                    alt={currentFeature?.title ?? ""}
                     width={960}
                     height={695.55}
                     className="w-full h-full object-cover"
