@@ -6,6 +6,12 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   // Override default ignores of eslint-config-next.
+  // Components copied from React Bits keep their upstream code, which
+  // mirrors props into refs during render by design.
+  {
+    files: ["components/reactbits/**"],
+    rules: { "react-hooks/refs": "off", "react-hooks/set-state-in-effect": "off" },
+  },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",

@@ -479,7 +479,14 @@ export interface App {
   tagline?: string | null;
   description?: string | null;
   logo?: (number | null) | Media;
+  /**
+   * Page about the solution: /apps/<slug> on this site, or empty.
+   */
   external_url?: string | null;
+  /**
+   * Canonical address where the solution is deployed (opens in a new tab).
+   */
+  site_url?: string | null;
   category?:
     | (
         | 'Healthcare'
@@ -491,9 +498,21 @@ export interface App {
         | 'Government'
         | 'Retail'
         | 'Manufacturing'
+        | 'Events'
+        | 'Productivity'
+        | 'Training'
+        | 'OpenSource'
+        | 'Community'
         | 'Other'
       )
     | null;
+  status?: ('live' | 'pilot' | 'in_development' | 'coming_soon') | null;
+  price_from?: string | null;
+  licence?: string | null;
+  /**
+   * One feature per line.
+   */
+  features?: string | null;
   is_saas?: boolean | null;
   is_on_premise?: boolean | null;
   is_hybrid?: boolean | null;
@@ -1575,7 +1594,12 @@ export interface AppsSelect<T extends boolean = true> {
   description?: T;
   logo?: T;
   external_url?: T;
+  site_url?: T;
   category?: T;
+  status?: T;
+  price_from?: T;
+  licence?: T;
+  features?: T;
   is_saas?: T;
   is_on_premise?: T;
   is_hybrid?: T;
