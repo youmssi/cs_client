@@ -125,6 +125,8 @@ export interface PricingPlan {
   features?: string | string[] | null;
 }
 
+export type AppStatus = 'live' | 'pilot' | 'in_development' | 'coming_soon';
+
 export interface App {
   id: number;
   name: string;
@@ -132,8 +134,13 @@ export interface App {
   tagline: string;
   description?: string;
   logo?: Media | null;
-  external_url?: string;
+  external_url?: string | null;
+  site_url?: string | null;
   category: string;
+  status?: AppStatus | null;
+  price_from?: string | null;
+  licence?: string | null;
+  features?: string | null;
   is_saas: boolean;
   is_on_premise: boolean;
   is_hybrid: boolean;

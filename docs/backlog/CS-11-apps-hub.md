@@ -40,15 +40,15 @@ Technical choices:
 
 #### Acceptance criteria
 
-- [ ] The eight solutions appear in French and English, with logo, status
+- [x] The eight solutions appear in French and English, with logo, status
       and domain
-- [ ] Clicking a solution opens its panel; the panel's address can be shared
+- [x] Clicking a solution opens its panel; the panel's address can be shared
       and reopens it
-- [ ] "Visit the site" opens the canonical address; no solution links to a
+- [x] "Visit the site" opens the canonical address; no solution links to a
       second address (D9)
-- [ ] A solution added in the admin appears without a code change
-- [ ] Keyboard and screen-reader usable; reduced motion respected
-- [ ] Checked on desktop and phone, in both languages
+- [x] A solution added in the admin appears without a code change
+- [x] Keyboard and screen-reader usable; reduced motion respected
+- [x] Checked on desktop and phone, in both languages
 
 #### Out of scope
 

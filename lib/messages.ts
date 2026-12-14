@@ -48,6 +48,23 @@ export interface UiMessages {
     deployment: { saas: string; onPremise: string; hybrid: string };
     /** Labels of the app categories, keyed by the stored value. */
     categories: Record<string, string>;
+    map: {
+      ariaLabel: string;
+      inputTitle: string;
+      inputText: string;
+      coreText: string;
+      openDetails: string;
+      status: Record<string, string>;
+      priceFrom: string;
+      features: string;
+      licence: string;
+      deployment: string;
+      visitSite: string;
+      viewPage: string;
+      bookDemo: string;
+      close: string;
+      newTab: string;
+    };
   };
   footer: {
     links: string;
@@ -147,7 +164,34 @@ export const UI_MESSAGES: Record<Locale, UiMessages> = {
         Government: 'Secteur public',
         Retail: 'Commerce',
         Manufacturing: 'Industrie',
+        Events: 'Événements et services',
+        Productivity: 'Gestion de projet',
+        Training: 'Formation des dirigeants',
+        OpenSource: 'Cadre ouvert',
+        Community: 'Communauté',
         Other: 'Autre',
+      },
+      map: {
+        ariaLabel: 'Les solutions MRVIN100',
+        inputTitle: 'Votre organisation',
+        inputText: 'Un problème réel',
+        coreText: 'Ingénierie et produits',
+        openDetails: 'Voir le détail de',
+        status: {
+          live: 'En ligne',
+          pilot: 'En pilote',
+          in_development: 'En développement',
+          coming_soon: 'Bientôt disponible',
+        },
+        priceFrom: 'Prix',
+        features: 'Fonctionnalités clés',
+        licence: 'Licence',
+        deployment: 'Déploiement',
+        visitSite: 'Visiter le site',
+        viewPage: 'Voir la page',
+        bookDemo: 'Réserver une démo',
+        close: 'Fermer',
+        newTab: "s'ouvre dans un nouvel onglet",
       },
     },
     footer: {
@@ -251,7 +295,34 @@ export const UI_MESSAGES: Record<Locale, UiMessages> = {
         Government: 'Public sector',
         Retail: 'Retail',
         Manufacturing: 'Manufacturing',
+        Events: 'Events and services',
+        Productivity: 'Project management',
+        Training: 'Executive education',
+        OpenSource: 'Open framework',
+        Community: 'Community',
         Other: 'Other',
+      },
+      map: {
+        ariaLabel: 'MRVIN100 solutions',
+        inputTitle: 'Your organisation',
+        inputText: 'A real problem',
+        coreText: 'Engineering and products',
+        openDetails: 'See details of',
+        status: {
+          live: 'Live',
+          pilot: 'Pilot',
+          in_development: 'In development',
+          coming_soon: 'Coming soon',
+        },
+        priceFrom: 'Price',
+        features: 'Key features',
+        licence: 'Licence',
+        deployment: 'Deployment',
+        visitSite: 'Visit the site',
+        viewPage: 'View the page',
+        bookDemo: 'Book a demo',
+        close: 'Close',
+        newTab: 'opens in a new tab',
       },
     },
     footer: {
