@@ -222,3 +222,12 @@
 .font-instrument-serif { font-family: var(--font-instrument-serif); }
 .mix-blend-multiply { mix-blend-mode: multiply; }
 .backdrop-blur-custom { backdrop-filter: blur(8.25px); }
+
+/* Apps map: a short light runs along each connection (stopped when motion is reduced). */
+@keyframes app-map-pulse {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.app-map-pulse {
+  animation: app-map-pulse 3.2s linear infinite;
+}
